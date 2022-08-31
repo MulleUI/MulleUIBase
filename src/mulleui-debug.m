@@ -9,7 +9,7 @@
 @interface NSObject( Future)
 
 - (id) bitmapImage;
-- (BOOL) writeToPNGFileWithSystemRepresentation:(char *) s;
+- (BOOL) writeToPNGUTF8String:(char *) s;
 
 @end
 
@@ -77,7 +77,7 @@ char   *MulleUIWriteImageToPNGFileSequence( id image, char *name)
    if( ! s)
       return( NULL);
 
-   if( ! [[image bitmapImage] writeToPNGFileWithSystemRepresentation:s])
+   if( ! [[image bitmapImage] writeToPNGUTF8String:s])
       return( NULL);
 
    return( s);

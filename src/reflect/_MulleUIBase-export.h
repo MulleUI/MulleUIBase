@@ -11,5 +11,7 @@
  */
 #import "CGAffineTransform+UTF8String.h"
 #import "CGBitmap+UTF8String.h"
+#import "CGColor+UTF8String.h"
 #import "CGGeometry+UTF8String.h"
 #import "MulleObjCLoader+MulleUIBase.h"
+#import "UIGraphicsBackend.h"

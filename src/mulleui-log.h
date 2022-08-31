@@ -9,6 +9,7 @@ void   mulleui_log_object_method( id obj, char *method, char *format, ...);
 
 void   mulleui_log_function( char *functionname, char *format, ...);
 
+// gotta cast because of "const" <argh>
 // convenient Logger for
 #define MulleUILog( format, ...) \
    mulleui_log_object_method( self, (char *) __PRETTY_FUNCTION__, (char *) format, ## __VA_ARGS__)

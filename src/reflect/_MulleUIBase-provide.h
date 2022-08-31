@@ -9,5 +9,6 @@
  *
  *      mulle-sde environment set MULLE_MATCH_TO_C_RUN DISABLE
  */
+#include "mulle-time+UTF8String.h"
 #include "mulleui-debug.h"
 #include "mulleui-log.h"

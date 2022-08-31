@@ -17,7 +17,7 @@ void   mulleui_log( char *format, ...)
    va_list                args;
    mulle_absolutetime_t   now;
    struct mulle_buffer    buffer;
-   auto char             tmp[ 256];
+   auto char              tmp[ 256];
 
    mulle_buffer_init_with_static_bytes( &buffer, tmp, sizeof( tmp), NULL);
 
@@ -45,14 +45,14 @@ void   mulleui_log_function( char *functionname, char *format, ...)
    va_list                args;
    mulle_absolutetime_t   now;
    struct mulle_buffer    buffer;
-   auto char             tmp[ 256];
+   auto char              tmp[ 256];
 
    mulle_buffer_init_with_static_bytes( &buffer, tmp, sizeof( tmp), NULL);
 
    mulle_buffer_sprintf( &buffer, "%.6f %#@: %s ",
                                   mulle_absolutetime_now(),
                                   [NSThread currentThread],
-                                  functionname);
+                                  functionname ? functionname : "???");
    va_start( args, format);
    {
       mulle_buffer_vsprintf( &buffer, format, args);
@@ -74,7 +74,7 @@ void   mulleui_log_object_method( id obj, char *method, char *format, ...)
    va_list                args;
    mulle_absolutetime_t   now;
    struct mulle_buffer    buffer;
-   auto char             tmp[ 256];
+   auto char              tmp[ 256];
 
    mulle_buffer_init_with_static_bytes( &buffer, tmp, sizeof( tmp), NULL);
 
@@ -85,10 +85,10 @@ void   mulleui_log_object_method( id obj, char *method, char *format, ...)
                                   method ? method : "");
    va_start( args, format);
    {
-      mulle_buffer_vsprintf(  &buffer, format, args);
+      mulle_buffer_vsprintf( &buffer, format, args);
    }
    va_end( args);
-   mulle_buffer_sprintf(  &buffer, "\n");
+   mulle_buffer_sprintf( &buffer, "\n");
 
    fwrite( mulle_buffer_get_bytes( &buffer),
            mulle_buffer_get_length( &buffer),
