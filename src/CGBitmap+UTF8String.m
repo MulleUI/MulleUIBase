@@ -6,7 +6,7 @@
 #import "import-private.h"
 
 
-char   *CGBitmapPointUTF8String(struct CGBitmapPoint point)
+char   *MulleIntegerPointUTF8String(struct MulleIntegerPoint point)
 {
    auto char  *s;
 
@@ -15,7 +15,7 @@ char   *CGBitmapPointUTF8String(struct CGBitmapPoint point)
 }
 
 
-char   *CGBitmapRectUTF8String( struct CGBitmapRect rect)
+char   *MulleIntegerRectUTF8String( struct MulleIntegerRect rect)
 {
    auto char  *s;
 

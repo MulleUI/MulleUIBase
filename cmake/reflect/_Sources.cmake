@@ -13,6 +13,7 @@ endif()
 set( SOURCES
 src/CGAffineTransform+UTF8String.m
 src/CGBitmap+UTF8String.m
+src/CGColor+UTF8String.m
 src/CGGeometry+UTF8String.m
 src/mulleui-debug.m
 src/mulleui-log.m

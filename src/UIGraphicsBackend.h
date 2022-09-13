@@ -3,7 +3,7 @@
 
 // assume: GL3 and GL3_2 are pure supersets of OpenGLES
 //         
-enum UIGraphicsBackend
+typedef NS_ENUM( NSUInteger, UIGraphicsBackend)
 {
    UIGraphicsBackendNone    = -1,
    UIGraphicsBackendDefault = 0,
@@ -21,33 +21,30 @@ enum UIGraphicsBackend
    UIGraphicsBackendDirectX12
 };
 
-typedef NSUInteger  UIGraphicsBackend;
-
-
 
 static inline int  
-   UIGraphicsBackendSupportsOpenGL3( enum UIGraphicsBackend backend)
+   UIGraphicsBackendSupportsOpenGL3( UIGraphicsBackend backend)
 {
    return( backend >= UIGraphicsBackendGL3 && backend <= UIGraphicsBackendGL3_2Forward);
 }
 
 
 static inline int  
-   UIGraphicsBackendSupportsOpenGLES( enum UIGraphicsBackend backend)
+   UIGraphicsBackendSupportsOpenGLES( UIGraphicsBackend backend)
 {
    return( backend >= UIGraphicsBackendGL3 && backend <= UIGraphicsBackendGLES3);
 }
 
 
 static inline int  
-   UIGraphicsBackendSupportsDeprecatedOpenGL( enum UIGraphicsBackend backend)
+   UIGraphicsBackendSupportsDeprecatedOpenGL( UIGraphicsBackend backend)
 {
    return( backend == UIGraphicsBackendGL3 || backend == UIGraphicsBackendGL3_2);
 }
 
 
 static inline char *
-   UIGraphicsBackendUTF8String( enum UIGraphicsBackend backend)
+   UIGraphicsBackendUTF8String( UIGraphicsBackend backend)
 {
    switch( backend)
    {

@@ -11,11 +11,11 @@
 // we want "import.h" always anyway
 #import "import.h"
 
-char   *CGBitmapPointUTF8String(struct CGBitmapPoint point);
-char   *CGBitmapRectUTF8String( struct CGBitmapRect rect);
+char   *MulleIntegerPointUTF8String(struct MulleIntegerPoint point);
+char   *MulleIntegerRectUTF8String( struct MulleIntegerRect rect);
 
 
-static inline char   *CGBitmapSizeUTF8String( struct CGBitmapSize size)
+static inline char   *MulleIntegerSizeUTF8String( struct MulleIntegerSize size)
 {
-   return( CGBitmapPointUTF8String( * (struct CGBitmapPoint *) &size));
+   return( MulleIntegerPointUTF8String( * (struct MulleIntegerPoint *) &size));
 }
