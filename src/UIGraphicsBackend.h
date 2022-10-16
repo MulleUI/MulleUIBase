@@ -22,6 +22,18 @@ typedef NS_ENUM( NSUInteger, UIGraphicsBackend)
 };
 
 
+MULLE_UI_BASE_GLOBAL
+NS_ENUM_TABLE( UIGraphicsBackend, 12);
+
+
+static inline char *
+   UIGraphicsBackendUTF8String( UIGraphicsBackend backend)
+{
+   return( NS_ENUM_PRINT( UIGraphicsBackend, backend));
+}
+
+
+
 static inline int  
    UIGraphicsBackendSupportsOpenGL3( UIGraphicsBackend backend)
 {
@@ -41,24 +53,3 @@ static inline int
 {
    return( backend == UIGraphicsBackendGL3 || backend == UIGraphicsBackendGL3_2);
 }
-
-
-static inline char *
-   UIGraphicsBackendUTF8String( UIGraphicsBackend backend)
-{
-   switch( backend)
-   {
-   case UIGraphicsBackendNone         : return( "UIGraphicsBackendNone");
-   case UIGraphicsBackendGL3          : return( "UIGraphicsBackendGL3");
-   case UIGraphicsBackendGL3_2        : return( "UIGraphicsBackendGL3_2");
-   case UIGraphicsBackendGL3Forward   : return( "UIGraphicsBackendGL3Forward");
-   case UIGraphicsBackendGL3_2Forward : return( "UIGraphicsBackendGL3_2Forward");
-   case UIGraphicsBackendGLES2        : return( "UIGraphicsBackendGLES2");
-   case UIGraphicsBackendGLES3        : return( "UIGraphicsBackendGLES3");
-   case UIGraphicsBackendVulkan1      : return( "UIGraphicsBackendVulkan1");
-   case UIGraphicsBackendMetal2       : return( "UIGraphicsBackendMetal2");
-   case UIGraphicsBackendDirectX11    : return( "UIGraphicsBackendDirectX11");
-   case UIGraphicsBackendDirectX12    : return( "UIGraphicsBackendDirectX12");   
-   }         
-}
-

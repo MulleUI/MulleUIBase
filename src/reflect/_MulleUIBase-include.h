@@ -16,37 +16,37 @@
 
 // You can tweak the following #include with these commands.
 // (Use EE3C7254-2251-4AA6-AE9D-4C5CD7E023DC instead of mulle-geometry if there are duplicate entries)
-//    remove:             `mulle-sde dependency mark mulle-geometry no-header`
-//    rename:             `mulle-sde dependency|library set mulle-geometry include whatever.h`
-//    reorder:            `mulle-sde dependency move mulle-geometry <up|down>`
+//    remove #include:: `mulle-sde dependency mark mulle-geometry no-header`
+//    rename:              `mulle-sde dependency|library set mulle-geometry include whatever.h`
+//    reorder:             `mulle-sde dependency move mulle-geometry <up|down>`
 //    toggle #include:    `mulle-sde dependency mark mulle-geometry [no-]import`
-//    toggle public:      `mulle-sde dependency mark mulle-geometry [no-]public`
-//    toggle optional:    `mulle-sde dependency mark mulle-geometry [no-]require`
-//    remove for platform:`mulle-sde dependency mark mulle-geometry no-platform-<uname>`
+//    toggle public:       `mulle-sde dependency mark mulle-geometry [no-]public`
+//    toggle optional:     `mulle-sde dependency mark mulle-geometry [no-]require`
+//    remove for platform: `mulle-sde dependency mark mulle-geometry no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
 #include <mulle-geometry/mulle-geometry.h>   // mulle-geometry
 
 // You can tweak the following #include with these commands.
 // (Use D6DD6940-0D9D-409E-99DF-7D102C932FF5 instead of mulle-framebuffer if there are duplicate entries)
-//    remove:             `mulle-sde dependency mark mulle-framebuffer no-header`
-//    rename:             `mulle-sde dependency|library set mulle-framebuffer include whatever.h`
-//    reorder:            `mulle-sde dependency move mulle-framebuffer <up|down>`
+//    remove #include:: `mulle-sde dependency mark mulle-framebuffer no-header`
+//    rename:              `mulle-sde dependency|library set mulle-framebuffer include whatever.h`
+//    reorder:             `mulle-sde dependency move mulle-framebuffer <up|down>`
 //    toggle #include:    `mulle-sde dependency mark mulle-framebuffer [no-]import`
-//    toggle public:      `mulle-sde dependency mark mulle-framebuffer [no-]public`
-//    toggle optional:    `mulle-sde dependency mark mulle-framebuffer [no-]require`
-//    remove for platform:`mulle-sde dependency mark mulle-framebuffer no-platform-<uname>`
+//    toggle public:       `mulle-sde dependency mark mulle-framebuffer [no-]public`
+//    toggle optional:     `mulle-sde dependency mark mulle-framebuffer [no-]require`
+//    remove for platform: `mulle-sde dependency mark mulle-framebuffer no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
 #include <mulle-framebuffer/mulle-framebuffer.h>   // mulle-framebuffer
 
 // You can tweak the following #include with these commands.
 // (Use 12BF0C0B-5181-42F8-B29E-712FACF3409E instead of mulle-color if there are duplicate entries)
-//    remove:             `mulle-sde dependency mark mulle-color no-header`
-//    rename:             `mulle-sde dependency|library set mulle-color include whatever.h`
-//    reorder:            `mulle-sde dependency move mulle-color <up|down>`
+//    remove #include:: `mulle-sde dependency mark mulle-color no-header`
+//    rename:              `mulle-sde dependency|library set mulle-color include whatever.h`
+//    reorder:             `mulle-sde dependency move mulle-color <up|down>`
 //    toggle #include:    `mulle-sde dependency mark mulle-color [no-]import`
-//    toggle public:      `mulle-sde dependency mark mulle-color [no-]public`
-//    toggle optional:    `mulle-sde dependency mark mulle-color [no-]require`
-//    remove for platform:`mulle-sde dependency mark mulle-color no-platform-<uname>`
+//    toggle public:       `mulle-sde dependency mark mulle-color [no-]public`
+//    toggle optional:     `mulle-sde dependency mark mulle-color [no-]require`
+//    remove for platform: `mulle-sde dependency mark mulle-color no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
 #include <mulle-color/mulle-color.h>   // mulle-color
 

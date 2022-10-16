@@ -95,7 +95,7 @@ struct mulle_ui_thread_info
 };
 
 
-static void   async_save_png( NSThread *thread, void *argument)
+static int   async_save_png( NSThread *thread, void *argument)
 {
    struct mulle_ui_thread_info  *info = argument;
 
@@ -104,6 +104,7 @@ static void   async_save_png( NSThread *thread, void *argument)
    [info->bitmapImage autorelease];
    mulle_free( info->name);
    mulle_free( info);
+   return( 0);
 }
 
 

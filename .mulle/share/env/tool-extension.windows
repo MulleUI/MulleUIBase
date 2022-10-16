@@ -15,7 +15,6 @@ pgosweep.exe;optional
 xdcmake.exe;optional
 mulle-clang;remove
 mulle-scan-build;remove
-mulle-lldb;remove
 mulle-clang-cl.exe
 scan-build.exe;optional
 mulle-gdb.exe;optional

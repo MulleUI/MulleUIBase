@@ -58,6 +58,7 @@ src/CGAffineTransform+UTF8String.h
 src/CGBitmap+UTF8String.h
 src/CGColor+UTF8String.h
 src/CGGeometry+UTF8String.h
+src/MulleCursorProtocol.h
 src/MulleObjCLoader+MulleUIBase.h
 src/MulleUIBase.h
 src/UIGraphicsBackend.h
