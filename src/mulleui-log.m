@@ -13,9 +13,8 @@
 //
 void   mulleui_log( char *format, ...)
 {
-   va_list                args;
-   mulle_absolutetime_t   now;
-   auto char              tmp[ 256];
+   va_list     args;
+   auto char   tmp[ 256];
 
    if( ! format)
    {
@@ -45,10 +44,8 @@ void   mulleui_log( char *format, ...)
 
 void   mulleui_log_function( char *functionname, char *format, ...)
 {
-   va_list                args;
-   mulle_absolutetime_t   now;
-   struct mulle_buffer    buffer;
-   auto char              tmp[ 256];
+   va_list     args;
+   auto char   tmp[ 256];
 
    if( ! format)
    {
@@ -79,9 +76,8 @@ void   mulleui_log_function( char *functionname, char *format, ...)
 
 void   mulleui_log_object_method( id obj, char *method, char *format, ...)
 {
-   va_list                args;
-   mulle_absolutetime_t   now;
-   auto char              tmp[ 256];
+   va_list     args;
+   auto char   tmp[ 256];
 
    if( ! format)
    {

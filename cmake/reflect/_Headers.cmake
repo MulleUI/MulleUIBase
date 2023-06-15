@@ -56,12 +56,13 @@ src/generic/include.h
 set( PUBLIC_HEADERS
 src/CGAffineTransform+UTF8String.h
 src/CGBitmap+UTF8String.h
-src/CGColor+UTF8String.h
 src/CGGeometry+UTF8String.h
 src/MulleCursorProtocol.h
 src/MulleObjCLoader+MulleUIBase.h
 src/MulleUIBase.h
+src/MulleUIResourceMap.h
 src/UIGraphicsBackend.h
+src/UIGraphicsDrawing.h
 src/mulle-time+UTF8String.h
 src/mulleui-debug.h
 src/mulleui-log.h

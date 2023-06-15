@@ -28,6 +28,47 @@ typedef NS_OPTIONS( NSUInteger, UIGraphicsOptions)
    (UIGraphicsEdgeAntialiasing|UIGraphicsUseStencilStrokes)
 
 
+//
+// this structure is mainly used in demos, where mouse and key info
+// is used to affect the drawing
+//
+struct UIInputState
+{
+   CGPoint     locationInWindow;      // locationInWindow
+   NSUInteger  buttonStates;
+   NSUInteger  keyModifiers;
+};
+
+
+static inline struct UIInputState  UIInputStateMake( CGPoint locationInWindow,
+                                                     NSUInteger buttonStates,
+                                                     NSUInteger keyModifiers)
+{
+   return( (struct UIInputState) {
+      .locationInWindow  = locationInWindow,
+      .buttonStates      = buttonStates,
+      .keyModifiers      = keyModifiers 
+      });
+}         
+
+
+static inline void  UIInputStateInit( struct UIInputState *p,
+                                      CGPoint locationInWindow,
+                                      NSUInteger buttonStates,
+                                      NSUInteger keyModifiers)
+{
+   if( ! p)
+      return;
+
+   p->locationInWindow  = locationInWindow;
+   p->buttonStates      = buttonStates;
+   p->keyModifiers      = keyModifiers;
+}         
+
+static inline void  UIInputStateDone( struct UIInputState *p)
+{
+}
+
 
 
 #import "_MulleUIBase-export.h"

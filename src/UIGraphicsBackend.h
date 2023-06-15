@@ -5,25 +5,32 @@
 //         
 typedef NS_ENUM( NSUInteger, UIGraphicsBackend)
 {
-   UIGraphicsBackendNone    = -1,
-   UIGraphicsBackendDefault = 0,
+   UIGraphicsBackendNone         = -1,
+   UIGraphicsBackendDefault      = 0,
 
-   UIGraphicsBackendGL3,
-   UIGraphicsBackendGL3_2,
-   UIGraphicsBackendGL3Forward,         // no glVertex calls and so on
-   UIGraphicsBackendGL3_2Forward,       // s.o. no deprecated calls
-   UIGraphicsBackendGLES2,
-   UIGraphicsBackendGLES3,
+   UIGraphicsBackendGL3          = 0x1,
+   UIGraphicsBackendGL3Forward   = 0x3,         // no glVertex calls and so on
+   UIGraphicsBackendGL3_2        = 0x5,
+   UIGraphicsBackendGL3_2Forward = 0x7,       // s.o. no deprecated calls
+   UIGraphicsBackendGLES2        = 0x18,
+   UIGraphicsBackendGLES3        = 0x28,
 // future   
-   UIGraphicsBackendVulkan1,
-   UIGraphicsBackendMetal2,
-   UIGraphicsBackendDirectX11,
-   UIGraphicsBackendDirectX12
+   UIGraphicsBackendVulkan1      = 0x40,
+   UIGraphicsBackendMetal2       = 0x80,
+   UIGraphicsBackendDirectX11    = 0x100,
+   UIGraphicsBackendDirectX12    = 0x300
 };
+
+
+#define UIGraphicsBackendIsGL3Bit      0x1
+#define UIGraphicsBackendIsForwardBit  0x2
+#define UIGraphicsBackendIsGLESBit     0x2
+#define UIGraphicsBackendIsDirectXBit  0x100
 
 
 MULLE_UI_BASE_GLOBAL
 NS_ENUM_TABLE( UIGraphicsBackend, 12);
+
 
 
 static inline char *
@@ -37,14 +44,21 @@ static inline char *
 static inline int  
    UIGraphicsBackendSupportsOpenGL3( UIGraphicsBackend backend)
 {
-   return( backend >= UIGraphicsBackendGL3 && backend <= UIGraphicsBackendGL3_2Forward);
+   return( (backend & UIGraphicsBackendIsGL3Bit) ? 1 : 0);
+}
+
+// UIGraphicsBackendSupportsOpenGL
+static inline int
+   UIGraphicsBackendSupportsOpenGL( UIGraphicsBackend backend)
+{
+   return( (backend & (UIGraphicsBackendIsGL3Bit|UIGraphicsBackendIsGLESBit)) ? 1 : 0);
 }
 
 
 static inline int  
    UIGraphicsBackendSupportsOpenGLES( UIGraphicsBackend backend)
 {
-   return( backend >= UIGraphicsBackendGL3 && backend <= UIGraphicsBackendGLES3);
+   return( (backend & UIGraphicsBackendIsGLESBit) ? 1 : 0);
 }
 
 
