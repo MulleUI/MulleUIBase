@@ -9,7 +9,7 @@ typedef NS_ENUM( NSUInteger, UIGraphicsBackend)
    UIGraphicsBackendDefault      = 0,
 
    UIGraphicsBackendGL3          = 0x1,
-   UIGraphicsBackendGL3Forward   = 0x3,         // no glVertex calls and so on
+   UIGraphicsBackendGL3Forward   = 0x3,       // no glVertex calls and so on
    UIGraphicsBackendGL3_2        = 0x5,
    UIGraphicsBackendGL3_2Forward = 0x7,       // s.o. no deprecated calls
    UIGraphicsBackendGLES2        = 0x18,
@@ -24,7 +24,7 @@ typedef NS_ENUM( NSUInteger, UIGraphicsBackend)
 
 #define UIGraphicsBackendIsGL3Bit      0x1
 #define UIGraphicsBackendIsForwardBit  0x2
-#define UIGraphicsBackendIsGLESBit     0x2
+#define UIGraphicsBackendIsGLESBit     0x8
 #define UIGraphicsBackendIsDirectXBit  0x100
 
 

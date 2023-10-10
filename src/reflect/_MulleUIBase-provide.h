@@ -9,6 +9,19 @@
  *
  *      mulle-sde environment set MULLE_MATCH_TO_C_RUN DISABLE
  */
+#ifndef mulle_ui_base_provide_h__
+#define mulle_ui_base_provide_h__
+
+
+#include "CGAffineTransform+UTF8String.h"
+#include "CGBitmap+UTF8String.h"
+#include "CGGeometry+UTF8String.h"
+#include "UITextTypes.h"
 #include "mulle-time+UTF8String.h"
 #include "mulleui-debug.h"
 #include "mulleui-log.h"
+//
+// MULLE_MATCH_TO_C_C_HEADERS=CGAffineTransform+UTF8String.h:CGBitmap+UTF8String.h:CGGeometry+UTF8String.h:UITextTypes.h
+
+
+#endif

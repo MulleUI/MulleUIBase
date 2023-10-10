@@ -63,6 +63,8 @@ src/MulleUIBase.h
 src/MulleUIResourceMap.h
 src/UIGraphicsBackend.h
 src/UIGraphicsDrawing.h
+src/UILayoutContext.h
+src/UITextTypes.h
 src/mulle-time+UTF8String.h
 src/mulleui-debug.h
 src/mulleui-log.h

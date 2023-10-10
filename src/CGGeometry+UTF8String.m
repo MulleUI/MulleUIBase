@@ -5,31 +5,48 @@
 // TODO: is this a good idea, to make it variable ?
 #define CGUTF8StringPrecision   2
 
-char   *CGPointUTF8String( CGPoint point)
+
+char   *CGFloat2UTF8String( CGFloat2 value)
 {
    auto char  *s;
 
    s = MulleObjC_asprintf( "%.*f %.*f", 
                             CGUTF8StringPrecision,
-                            point.x, 
+                            value.v0,
                             CGUTF8StringPrecision,
-                            point.y);
+                            value.v1);
    return( s);
 }
 
 
-char   *CGRectUTF8String( CGRect rect)
+char   *CGFloat3UTF8String( CGFloat3 value)
+{
+   auto char  *s;
+
+   s = MulleObjC_asprintf( "%.*f %.*f %.*f",
+                            CGUTF8StringPrecision,
+                            value.v0,
+                            CGUTF8StringPrecision,
+                            value.v1,
+                            CGUTF8StringPrecision,
+                            value.v2);
+   return( s);
+}
+
+
+
+char   *CGFloat4UTF8String( CGFloat4 value)
 {
    auto char  *s;
 
    s = MulleObjC_asprintf( "%.*f %.*f %.*f %.*f",
             CGUTF8StringPrecision,
-            rect.origin.x,
+            value.v0,
             CGUTF8StringPrecision,
-            rect.origin.y,
+            value.v1,
             CGUTF8StringPrecision,
-            rect.size.width,
+            value.v2,
             CGUTF8StringPrecision,
-            rect.size.height);
+            value.v3);
    return( s);
 }

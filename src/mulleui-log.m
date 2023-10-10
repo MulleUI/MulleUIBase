@@ -4,6 +4,28 @@
 #import "import-private.h"
 
 
+
+unsigned int   mulle_ui_log_prefix_bits = 0x1F;
+
+
+@interface MulleUILogLoader
+@end
+
+
+@implementation MulleUILogLoader
+
++ (void) load
+{
+   char   *s;
+
+   s = getenv( "MulleUILogPrefixBits");
+   if( s)
+      mulle_ui_log_prefix_bits = strtol( s, NULL, 0);
+}
+
+@end
+
+
 // Print into mulle_buffer first, then print to stderr so we dont get
 // interrupted by another log statement (or at least minimize it)
 //
@@ -24,9 +46,11 @@ void   mulleui_log( char *format, ...)
 
    mulle_buffer_do_flexible( buffer, tmp, sizeof( tmp))
    {
-      mulle_buffer_sprintf( buffer, "%.6f %#@: ",
-                           mulle_absolutetime_now(),
-                           [NSThread currentThread]);
+      if( mulle_ui_log_prefix_bits & mulle_ui_log_prefix_time)
+         mulle_buffer_sprintf( buffer, "%.6f ", mulle_absolutetime_now());
+      if( mulle_ui_log_prefix_bits & mulle_ui_log_prefix_thread)
+         mulle_buffer_sprintf( buffer, "%#@: ", [NSThread currentThread]);
+
       va_start( args, format);
       {
          mulle_buffer_vsprintf( buffer, format, args);
@@ -55,10 +79,13 @@ void   mulleui_log_function( char *functionname, char *format, ...)
 
    mulle_buffer_do_flexible( buffer, tmp, sizeof( tmp))
    {
-      mulle_buffer_sprintf( buffer, "%.6f %#@: %s ",
-                                    mulle_absolutetime_now(),
-                                    [NSThread currentThread],
-                                    functionname ? functionname : "???");
+      if( mulle_ui_log_prefix_bits & mulle_ui_log_prefix_time)
+         mulle_buffer_sprintf( buffer, "%.6f ", mulle_absolutetime_now());
+      if( mulle_ui_log_prefix_bits & mulle_ui_log_prefix_thread)
+         mulle_buffer_sprintf( buffer, "%#@: ", [NSThread currentThread]);
+      if( mulle_ui_log_prefix_bits & mulle_ui_log_prefix_function)
+         mulle_buffer_sprintf( buffer, " %s  ", functionname ? functionname : "");
+
       va_start( args, format);
       {
          mulle_buffer_vsprintf( buffer, format, args);
@@ -87,11 +114,15 @@ void   mulleui_log_object_method( id obj, char *method, char *format, ...)
 
    mulle_buffer_do_flexible( buffer, tmp, sizeof( tmp))
    {
-      mulle_buffer_sprintf( buffer, "%.6f %#@: %#@ %s ",
-                                    mulle_absolutetime_now(),
-                                    [NSThread currentThread],
-                                    obj,
-                                    method ? method : "");
+      if( mulle_ui_log_prefix_bits & mulle_ui_log_prefix_time)
+         mulle_buffer_sprintf( buffer, "%.6f ", mulle_absolutetime_now());
+      if( mulle_ui_log_prefix_bits & mulle_ui_log_prefix_thread)
+         mulle_buffer_sprintf( buffer, "%#@: ", [NSThread currentThread]);
+      if( mulle_ui_log_prefix_bits & mulle_ui_log_prefix_object)
+         mulle_buffer_sprintf( buffer, "%#@ ", obj);
+      if( mulle_ui_log_prefix_bits & mulle_ui_log_prefix_method)
+         mulle_buffer_sprintf( buffer, " %s  ", method ? method : "");
+
       va_start( args, format);
       {
          mulle_buffer_vsprintf( buffer, format, args);

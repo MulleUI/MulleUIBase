@@ -36,6 +36,8 @@
 
 #import "import-private.h"
 
+#import "mulleui-log.h"
+
 
 
 PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
@@ -51,7 +53,7 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
    // accessor code will retain/release
    mulle_set_init( &storage->_loanedResources,
                    0,
-                   (void *) &_MulleObjCContainerKeyRetainPointerCompareCallback,
+                   (void *) &_MulleObjCContainerRetainPointerCompareKeyCallback,
                    allocator);
 
    storage->_wasAddedSelector   = selector[ 0];
@@ -142,8 +144,8 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 - (void) removeResourceForKey:(MulleUIResourceStorageKey_t) key
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
-   id                              resource;
    struct mulle_allocator          *allocator;
+   id                              resource;
 
    assert( key);
    assert( ! mulle_set_get( &storage->_loanedResources, key));
@@ -165,9 +167,9 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
    struct MulleUIResourceStorage        *storage = [self _resourceStorage];
    struct mulle__pointermapenumerator   rover;
    struct mulle__pointermap             tmp;
+   struct mulle_allocator               *allocator;
    id                                   resource;
    void                                 *key;
-   struct mulle_allocator               *allocator;
 
    mulle_set_reset( &storage->_loanedResources);
 
@@ -195,9 +197,11 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
 
-   assert( _mulle__pointermap_get( &storage->_resources, resource));
+   assert( ! mulle_pointerpair_is_invalid( mulle__pointermap_find_by_value( &storage->_resources, resource)));
    assert( ! mulle_set_get( &storage->_loanedResources, resource));
 
+   if( [self debugEnabled])
+      MulleUILog( "retain %@", resource);
    mulle_set_insert( &storage->_loanedResources, resource);
 }
 
@@ -217,7 +221,14 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 
    assert( mulle_set_get( &storage->_loanedResources, resource));
 
+   if( [self debugEnabled])
+      MulleUILog( "release %@", resource);
    mulle_set_remove( &storage->_loanedResources, resource);
+}
+
+- (BOOL) debugEnabled
+{
+   return( NO);
 }
 
 PROTOCOLCLASS_END()

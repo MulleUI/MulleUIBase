@@ -51,14 +51,17 @@ struct MulleUIResourceStorage
 
 typedef struct { char key; }  *MulleUIResourceStorageKey_t;
 
-#define MulleUIResourceStorageDefineKey( name)  \
-   struct { char whatevs; } _ ## name ## __key
+// declare key: static MulleUIResourceStorageKeyDefine( name); (or keep global)
+#define MulleUIResourceStorageKeyDefine( name)  \
+   struct { char whatevs; } _ ## name ## __resource_key
 
+// use key
 #define MulleUIResourceStorageKey( name)  \
-   (MulleUIResourceStorageKey_t) & _ ## name ## __key
+   (MulleUIResourceStorageKey_t) & _ ## name ## __resource_key
 
-#define MulleUIResourceStorageDeclareKey( name)  \
-   extern MulleUIResourceStorageDefineKey( name)
+// if global, use this in the header to make it available
+#define MulleUIResourceStorageKeyDeclare( name)  \
+   extern MulleUIResourceStorageKeyDefine( name)
 
 
 PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
@@ -123,5 +126,6 @@ PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
 // use reposses to turn into a nonretained resourec
 - (void) releaseResource:(id) resource;
 
+- (BOOL) debugEnabled;
 
 PROTOCOLCLASS_END()

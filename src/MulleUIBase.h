@@ -20,12 +20,14 @@ typedef NS_ENUM( NSUInteger, UIGraphicsCompositionMode)
 
 typedef NS_OPTIONS( NSUInteger, UIGraphicsOptions)
 {
-   UIGraphicsEdgeAntialiasing      = 0x1,
-   UIGraphicsUseStencilStrokes     = 0x2
+   UIGraphicsEdgeAntiAliasing  = 0x1,
+   UIGraphicsUseStencilStrokes = 0x2,
+   UIGraphicsUseClearType      = 0x4,
+   UIGraphicsUseMSAA           = 0x8
 };
 
 #define UIGraphicsDefaultOptions   \
-   (UIGraphicsEdgeAntialiasing|UIGraphicsUseStencilStrokes)
+   (UIGraphicsEdgeAntiAliasing|UIGraphicsUseStencilStrokes|UIGraphicsUseClearType)
 
 
 //

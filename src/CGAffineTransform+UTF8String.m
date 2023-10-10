@@ -5,7 +5,7 @@
 
 #import "import-private.h"
 
-char   *CGAffineTransformRefUTF8String( CGAffineTransform *xform)
+char   *CGAffineTransformUTF8String( CGAffineTransform *xform)
 {
    auto char  *s;
 
