@@ -75,6 +75,5 @@
 - (void) useDefaultFont;
 - (void) useFontWithNameUTF8String:(char *) name;
 
-
 @end
 

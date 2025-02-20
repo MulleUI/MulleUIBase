@@ -6,7 +6,7 @@
 #import "import-private.h"
 
 
-char   *MulleIntegerPointUTF8String(struct MulleIntegerPoint point)
+char   *CGPixelPointUTF8String(CGPixelPoint point)
 {
    auto char  *s;
 
@@ -15,7 +15,7 @@ char   *MulleIntegerPointUTF8String(struct MulleIntegerPoint point)
 }
 
 
-char   *MulleIntegerRectUTF8String( struct MulleIntegerRect rect)
+char   *CGPixelRectUTF8String( CGPixelRect rect)
 {
    auto char  *s;
 

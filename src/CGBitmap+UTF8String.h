@@ -6,11 +6,11 @@
 #include "include.h"
 
 
-char   *MulleIntegerPointUTF8String(struct MulleIntegerPoint point);
-char   *MulleIntegerRectUTF8String( struct MulleIntegerRect rect);
+char   *CGPixelPointUTF8String(CGPixelPoint point);
+char   *CGPixelRectUTF8String( CGPixelRect rect);
 
 
-static inline char   *MulleIntegerSizeUTF8String( struct MulleIntegerSize size)
+static inline char   *CGPixelSizeUTF8String( CGPixelSize size)
 {
-   return( MulleIntegerPointUTF8String( * (struct MulleIntegerPoint *) &size));
+   return( CGPixelPointUTF8String( * (CGPixelPoint *) &size));
 }

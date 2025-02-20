@@ -1,6 +1,7 @@
 #include "include.h"
 
 #include <stdarg.h>
+#include <stdio.h>
 
 
 void   mulleui_log( char *format, ...);
@@ -37,12 +38,20 @@ void   mulleui_log_object_method( id obj, char *method, char *format, ...);
 // reduce prefix of mulleui_log functions, by clearing bits:
 enum
 {
-   mulle_ui_log_prefix_time     = 0x1,
-   mulle_ui_log_prefix_thread   = 0x2,
-   mulle_ui_log_prefix_object   = 0x4,
-   mulle_ui_log_prefix_function = 0x8,
-   mulle_ui_log_prefix_method   = 0x10
+   mulleui_log_prefix_time     = 0x1,
+   mulleui_log_prefix_thread   = 0x2,
+   mulleui_log_prefix_object   = 0x4,
+   mulleui_log_prefix_function = 0x8,
+   mulleui_log_prefix_method   = 0x10
 };
 
 MULLE_UI_BASE_GLOBAL
-unsigned int   mulle_ui_log_prefix_bits;
+unsigned int   mulleui_log_prefix_bits;
+
+// this can be useful to disable logging during say mouse events, where we
+// just don't care too see the log
+MULLE_UI_BASE_GLOBAL
+unsigned int   mulleui_log_suppressor;
+
+MULLE_UI_BASE_GLOBAL
+FILE   *mulleui_log_fp;

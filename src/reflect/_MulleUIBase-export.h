@@ -9,12 +9,14 @@
  *
  *      mulle-sde environment set MULLE_MATCH_TO_C_RUN DISABLE
  */
-#ifndef mulle_ui_base_export_h__
-#define mulle_ui_base_export_h__
+#ifndef _mulle_ui_base__export_h__
+#define _mulle_ui_base__export_h__
 
 
+#import "CGContentMode+UTF8String.h"
 #import "MulleCursorProtocol.h"
 #import "MulleObjCLoader+MulleUIBase.h"
+#import "MullePointHistory.h"
 #import "MulleUIResourceMap.h"
 #import "UIGraphicsBackend.h"
 #import "UIGraphicsDrawing.h"

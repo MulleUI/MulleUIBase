@@ -18,7 +18,9 @@ typedef NS_ENUM( NSUInteger, UIGraphicsBackend)
    UIGraphicsBackendVulkan1      = 0x40,
    UIGraphicsBackendMetal2       = 0x80,
    UIGraphicsBackendDirectX11    = 0x100,
-   UIGraphicsBackendDirectX12    = 0x300
+   UIGraphicsBackendDirectX12    = 0x300,
+
+   UIGraphicsBackendTerminal     = 0x10000   // this doesn't do any 3D stuff
 };
 
 

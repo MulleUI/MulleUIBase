@@ -74,7 +74,13 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 
 - (void) _finalizeResourceStorage:(struct MulleUIResourceStorage *) storage
 {
-   [self removeAllResources];
+   id     resource;
+   void   *key;
+
+   mulle__pointermap_for( &storage->_resources, key, resource)
+   {
+      [resource mullePerformFinalize];
+   }
 }
 
 
@@ -83,6 +89,14 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
    struct mulle_allocator   *allocator;
 
    allocator = MulleObjCInstanceGetAllocator( self);
+
+   // don't call this when closing down
+   storage->_wasAddedSelector   = 0;
+   storage->_wasRemovedSelector = 0;
+
+   // this may have been done in -finalize already, but doing it again
+   // is no problem
+   [self removeAllResources];
 
    mulle_set_done( &storage->_loanedResources);
    _mulle__pointermap_done( &storage->_resources, allocator);
@@ -116,6 +130,21 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 }
 
 
+// set and forget, retains resource
+- (void) addResource:(id) resource
+{
+   [self setResource:resource
+              forKey:(MulleUIResourceStorageKey_t) resource];
+}
+
+// set and forget, does not retain
+- (void) assignResource:(id) resource
+{
+   [self assignResource:resource
+                 forKey:(MulleUIResourceStorageKey_t) resource];
+}
+
+
 - (id) resourceForKey:(MulleUIResourceStorageKey_t) key
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
@@ -127,14 +156,12 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 - (void) _removeResourceForKey:(MulleUIResourceStorageKey_t) key
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
-   id                              old;
    struct mulle_allocator          *allocator;
+   id                              resource;
 
-   assert( ! mulle_set_get( &storage->_loanedResources, key));
-
-   old = _mulle__pointermap_get( &storage->_resources, key);
-   if( old)
-      mulle_set_remove( &storage->_loanedResources, old);
+   resource = _mulle__pointermap_get( &storage->_resources, key);
+   if( resource)
+      mulle_set_remove( &storage->_loanedResources, resource);
 
    allocator = MulleObjCInstanceGetAllocator( self);
    _mulle__pointermap_remove( &storage->_resources, key, allocator);
@@ -148,7 +175,6 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
    id                              resource;
 
    assert( key);
-   assert( ! mulle_set_get( &storage->_loanedResources, key));
 
    resource = _mulle__pointermap_get( &storage->_resources, key);
    if( resource)
@@ -162,14 +188,59 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 }
 
 
+- (void) mulleGainAccessToResources
+{
+   struct MulleUIResourceStorage   *storage = [self _resourceStorage];
+   id                              resource;
+   void                            *key;
+
+   mulle__pointermap_for( &storage->_resources, key, resource)
+   {
+      [resource mulleGainAccess];
+   }
+}
+
+
+- (void) mulleRelinquishAccessToResources
+{
+   struct MulleUIResourceStorage   *storage = [self _resourceStorage];
+   id                              resource;
+   void                            *key;
+
+   mulle__pointermap_for( &storage->_resources, key, resource)
+   {
+      [resource mulleRelinquishAccess];
+   }
+}
+
+
+- (BOOL) containsResource:(id) search
+{
+   struct MulleUIResourceStorage   *storage = [self _resourceStorage];
+   id                              resource;
+   void                            *key;
+   BOOL                            flag;
+
+   flag = NO;
+   mulle__pointermap_for( &storage->_resources, key, resource)
+   {
+      if( search == resource)
+      {
+         flag = YES;
+         break;
+      }
+   }
+   return( flag);
+}
+
+
 - (void) removeAllResources
 {
-   struct MulleUIResourceStorage        *storage = [self _resourceStorage];
-   struct mulle__pointermapenumerator   rover;
-   struct mulle__pointermap             tmp;
-   struct mulle_allocator               *allocator;
-   id                                   resource;
-   void                                 *key;
+   struct MulleUIResourceStorage   *storage = [self _resourceStorage];
+   struct mulle__pointermap        tmp;
+   struct mulle_allocator          *allocator;
+   id                              resource;
+   void                            *key;
 
    mulle_set_reset( &storage->_loanedResources);
 
@@ -183,24 +254,40 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
    tmp = storage->_resources;
    _mulle__pointermap_init( &storage->_resources, 0, allocator);
 
-   rover = _mulle__pointermap_enumerate( &tmp);
-   while( _mulle__pointermapenumerator_next( &rover, (void **) &key, (void **) &resource))
+   mulle__pointermap_for( &tmp, key, resource)
+   {
       [resource performSelector:storage->_wasRemovedSelector
                      withObject:self];
-   mulle__pointermapenumerator_done( &rover);
+   }
 
    _mulle__pointermap_done( &tmp, allocator);
 }
+
+
+#ifndef NDEBUG
+static int   mulle__pointermap_has_value( struct mulle__pointermap *map, void *resource)
+{
+   void   *key;
+   void   *value;
+
+   mulle__pointermap_for( map, key, value)
+   {
+      if( value == resource)
+         return( 1);
+   }
+   return( 0);
+}
+#endif
 
 
 - (void) retainResource:(id) resource
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
 
-   assert( ! mulle_pointerpair_is_invalid( mulle__pointermap_find_by_value( &storage->_resources, resource)));
+   assert( mulle__pointermap_has_value( &storage->_resources, resource));
    assert( ! mulle_set_get( &storage->_loanedResources, resource));
 
-   if( [self debugEnabled])
+   if( [self debuggingFlags] & 0x0800)
       MulleUILog( "retain %@", resource);
    mulle_set_insert( &storage->_loanedResources, resource);
 }
@@ -221,14 +308,10 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 
    assert( mulle_set_get( &storage->_loanedResources, resource));
 
-   if( [self debugEnabled])
+   if( [self debuggingFlags] & 0x0800)
       MulleUILog( "release %@", resource);
    mulle_set_remove( &storage->_loanedResources, resource);
 }
 
-- (BOOL) debugEnabled
-{
-   return( NO);
-}
 
 PROTOCOLCLASS_END()

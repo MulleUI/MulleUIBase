@@ -14,15 +14,18 @@
 #ifndef _mulle_ui_base_include_h__
 #define _mulle_ui_base_include_h__
 
-// You can tweak the following #include with these commands.
-// (Use 2EE255CD-AA27-42D9-9E07-4E2966018D2C instead of mulle-gfx if there are duplicate entries)
-//    remove #include:: `mulle-sde dependency mark mulle-gfx no-header`
-//    rename:              `mulle-sde dependency|library set mulle-gfx include whatever.h`
-//    reorder:             `mulle-sde dependency move mulle-gfx <up|down>`
-//    toggle #include:    `mulle-sde dependency mark mulle-gfx [no-]import`
-//    toggle public:       `mulle-sde dependency mark mulle-gfx [no-]public`
-//    toggle optional:     `mulle-sde dependency mark mulle-gfx [no-]require`
-//    remove for platform: `mulle-sde dependency mark mulle-gfx no-platform-<uname>`
+// To remove the following dependency (headers and library) completely:
+//   `mulle-sde dependency remove mulle-gfx`
+// (Use 2EE255CD-AA27-42D9-9E07-4E2966018D2C instead of mulle-gfx, if there are duplicate entries)
+//
+// You can tweak the following #include with these commands:
+//    remove #include: `mulle-sde dependency mark mulle-gfx no-header`
+//    rename              : `mulle-sde dependency|library set mulle-gfx include whatever.h`
+//    reorder             : `mulle-sde dependency move mulle-gfx <up|down>`
+//    toggle #include: `mulle-sde dependency mark mulle-gfx [no-]import`
+//    toggle public       : `mulle-sde dependency mark mulle-gfx [no-]public`
+//    toggle optional     : `mulle-sde dependency mark mulle-gfx [no-]require`
+//    remove for platform : `mulle-sde dependency mark mulle-gfx no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
 #include <mulle-gfx/mulle-gfx.h>   // mulle-gfx
 

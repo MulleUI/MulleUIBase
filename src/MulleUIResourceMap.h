@@ -40,7 +40,42 @@
 
 #import "import.h"
 
-
+// This is a convenient and efficient facility to manage resources.
+//
+// A resource is an object, that requires the container to exist. If the
+// container goes down, the object should go down with it.
+// "Going down" means to -finalize in this case. Typical resources are CGImage
+// or CGFont tied to a CGContext.
+//
+// You don't want the CGContext to retain the CGImage, so you
+// can get rid of it. But you don't want the CGImage to message the CGContext
+// when its no longer around. The scope of the container (like CGContext or
+// UIApplication) therefore defines the scope of the resource, so pick your
+// container wisely.
+//
+// There are two forms of storage, one is set and forget and the other is
+// storing the resource along with a key, for later retrieval. The key must
+// be an unique memory address.
+//
+// You create a unique identifier with `MulleUIResourceStorageKeyDefine` for
+// your resource, to be placed in static storage. The address of this storage
+// is the key that will be used. Not using static/global storage is a bad error.
+//
+// static MulleUIResourceStorageKeyDefine( Terminal);
+//
+// foo = [Foo object];
+// [[UIApplication sharedInstance] setResource:foo
+//                                      forKey:MulleUIResourceStorageKey( Terminal)];
+//
+// If you need the key global, do not define it as static and then reference
+// it with MulleUIResourceStorageKeyDeclare before use.
+//
+// MulleUIResourceStorageKeyDeclare( Terminal);
+// foo = [[UIApplication sharedInstance] resourceForKey:MulleUIResourceStorageKey( Terminal)];
+//
+// The resource should be released by the resource storage owner when it
+// finalizes.
+//
 struct MulleUIResourceStorage
 {
    struct mulle__pointermap   _resources;
@@ -49,7 +84,7 @@ struct MulleUIResourceStorage
    SEL                        _wasRemovedSelector;
 };
 
-typedef struct { char key; }  *MulleUIResourceStorageKey_t;
+typedef struct { char whatevs; }  *MulleUIResourceStorageKey_t;
 
 // declare key: static MulleUIResourceStorageKeyDefine( name); (or keep global)
 #define MulleUIResourceStorageKeyDefine( name)  \
@@ -64,20 +99,77 @@ typedef struct { char key; }  *MulleUIResourceStorageKey_t;
    extern MulleUIResourceStorageKeyDefine( name)
 
 
+
+//
+// In your class adopt the protocol and provide the storage
+//
+// @interface Foo < MulleUIResourceMap>
+// {
+//    struct MulleUIResourceStorage   *_resourceStorage;
+//
+// }
+// @end
+//
+// @implementation Foo
+// - (struct MulleUIResourceStorage *) _resourceStorage
+// {
+//    return( &_resourceStorage);
+// }
+//
+// - (id) init
+// {
+//    self = [super init];
+//    [self _initResourceStorage:&_resourceStorage];
+//    return( self);
+// }
+//
+// - (void) finalize
+// {
+//    [self _finalizeResourceStorage:&_resourceStorage];
+//    [super finalize];
+// }
+//
+// - (void) dealloc
+// {
+//    [self _doneResourceStorage:&_resourceStorage];
+//    [super dealloc];
+// }
+//
+// - (void) mulleGainAccess
+//   {
+//      self = [super mulleGainAccess];
+//      [self mulleGainAccessToResources];
+//   }
+// - (void) mulleRelinquishAccess
+//   {
+//      self = [super mulleRelinquishAccess];
+//      [self mulleRelinquishAccessToResources];
+//   }
+//
+// @end
+//
 PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
 
 // implement this to return space in your instance
-- (struct MulleUIResourceStorage *) _resourceStorage;
+- (struct MulleUIResourceStorage *) _resourceStorage  MULLE_OBJC_THREADSAFE_METHOD;
+
+// also this (return with 0x0800 set for MulleUILog output)
+- (NSUInteger) debuggingFlags                         MULLE_OBJC_THREADSAFE_METHOD;
 
 @optional
 
 // call this in your -init
 - (id) _initResourceStorage:(struct MulleUIResourceStorage *) storage;
-// call this in your -finalize, if you don't have one, create one
+
+// Call this in your -finalize, as you want to finalize all
+// resources when you are going down
 - (void) _finalizeResourceStorage:(struct MulleUIResourceStorage *) storage;
+//
+// it will call -mullePerformFinalize on all resources
+//
+
 // call this in your -dealloc
 - (void) _doneResourceStorage:(struct MulleUIResourceStorage *) storage;
-
 
 // special init, will call _wasRemovedSelector on removed objects
 // resources that are added, are asserted to respond to this selector
@@ -86,9 +178,9 @@ PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
           callbackSelectors:(SEL[2]) selector;
 
 // Comment for CGContext, but the basics apply to all owners:
-// Use assignResource: for images and maybe future other resources, that are only
-// valid as long as the owner (context) is valid. When the context goes down
-// all resources will be finalized. The resource is *NOT* retained or
+// Use assignResource: for images and maybe future other resources, that are
+// only valid as long as the owner (context) is valid. When the context goes
+// down all resources will be finalized. The resource is *NOT* retained or
 // released by the context.
 //
 // To create a key, create a static variable and take its address. The type
@@ -114,8 +206,19 @@ PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
 - (void) setResource:(id) resource
               forKey:(MulleUIResourceStorageKey_t) key;
 
+// set and forget, retains resource
+- (void) addResource:(id) resource;
+
+// set and forget, does not retain
+- (void) assignResource:(id) resource;
+
+// this will also release the resource if it was retained
 - (void) removeResourceForKey:(MulleUIResourceStorageKey_t) key;
+
 - (void) removeAllResources;
+
+// check if resource is present
+- (BOOL) containsResource:(id) search;
 
 // will not callback
 - (void) _removeResourceForKey:(MulleUIResourceStorageKey_t) key;
@@ -123,9 +226,10 @@ PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
 // use this to loan an already registered (but not loaned) resource
 - (void) retainResource:(id) resource;
 
-// use reposses to turn into a nonretained resourec
+// use reposses to turn into a nonretained resource
 - (void) releaseResource:(id) resource;
 
-- (BOOL) debugEnabled;
+- (void) mulleGainAccessToResources          MULLE_OBJC_THREADSAFE_METHOD;
+- (void) mulleRelinquishAccessToResources    MULLE_OBJC_THREADSAFE_METHOD;
 
 PROTOCOLCLASS_END()

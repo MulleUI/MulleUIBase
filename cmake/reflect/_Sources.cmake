@@ -13,9 +13,11 @@ endif()
 set( SOURCES
 src/CGAffineTransform+UTF8String.m
 src/CGBitmap+UTF8String.m
+src/CGContentMode+UTF8String.m
 src/CGGeometry+UTF8String.m
 src/MulleUIResourceMap.m
 src/UIGraphicsBackend.m
+src/mulle-pointerarray+ObjC.m
 src/mulle-time+UTF8String.m
 src/mulleui-debug.m
 src/mulleui-log.m

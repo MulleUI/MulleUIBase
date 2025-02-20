@@ -2,6 +2,10 @@
 
 #import "import.h"
 
+
+#define MULLE_UI_MAIN_THREAD_ONLY     MULLE_OBJC_THREADSAFE_METHOD
+
+
 typedef NS_ENUM( NSUInteger, UIGraphicsCompositionMode) 
 {
    // "accidentally" the same order as nanovg !

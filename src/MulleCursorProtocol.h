@@ -4,12 +4,12 @@
 #import "import.h"
 
 
-typedef struct MulleIntegerPoint   MulleCursorPosition;
+typedef CGPixelPoint   MulleCursorPosition;
 
 static inline MulleCursorPosition   MulleCursorPositionMake( NSInteger x, 
                                                              NSInteger y) 
 {
-   return( MulleIntegerPointMake( x, y));
+   return( CGPixelPointMake( x, y));
 }
 
 static inline BOOL   MulleCursorPositionIsNull( MulleCursorPosition pos) 
@@ -38,8 +38,8 @@ static inline BOOL   MulleCursorPositionIsResolved( MulleCursorPosition pos)
 // if editable and in focus, will draw a caret/cursor
 // cursor position as row/column
 //
-#define MULLE_CURSOR_PROPERTIES \
-   @property( assign, getter=isEditing) BOOL    editing;   \
+#define MULLE_CURSOR_PROPERTIES                                 \
+   @property( assign, getter=isEditing) BOOL    editing;        \
    @property( assign) MulleCursorPosition       cursorPosition
 
 
