@@ -39,7 +39,6 @@
 #import "mulleui-log.h"
 
 
-
 PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 
 - (id) _initResourceStorage:(struct MulleUIResourceStorage *) storage
@@ -103,11 +102,33 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 }
 
 
+static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
+                                      struct MulleUIResourceStorage *storage,
+                                      MulleUIResourceStorageKey_t key)
+{
+   struct mulle_allocator   *allocator;
+   id                       resource;
+
+   assert( key);
+
+   resource = _mulle__pointermap_get( &storage->_resources, key);
+   if( ! resource)
+      return( nil);
+
+   mulle_set_remove( &storage->_loanedResources, resource);
+
+   allocator = MulleObjCInstanceGetAllocator( self);
+   _mulle__pointermap_remove( &storage->_resources, key, allocator);
+   if( [self debuggingFlags] & 0x0800)
+      MulleUILog( "remove %@", resource);
+   return( resource);
+}
+
+
 - (void) assignResource:(id) resource
                  forKey:(MulleUIResourceStorageKey_t) key
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
-   id                              old;
    struct mulle_allocator          *allocator;
 
    assert( key);
@@ -117,16 +138,52 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
    assert( ! storage->_wasRemovedSelector
            || [resource respondsToSelector:storage->_wasRemovedSelector]);
 
-   old = _mulle__pointermap_get( &storage->_resources, key);
-   if( old)
-      mulle_set_remove( &storage->_loanedResources, old);
+   if( storage->_wasRemovedSelector)
+      _MulleUIResourceMapRemove( self, storage, key);
 
    allocator = MulleObjCInstanceGetAllocator( self);
    _mulle__pointermap_set( &storage->_resources, key, resource, allocator);
 
+   if( [self debuggingFlags] & 0x0800)
+      MulleUILog( "add %@", resource);
+
    if( storage->_wasAddedSelector)
       [resource performSelector:storage->_wasAddedSelector
                      withObject:self];
+}
+
+
+- (void) retainResource:(id) resource
+{
+   struct MulleUIResourceStorage   *storage = [self _resourceStorage];
+
+   assert( mulle__pointermap_has_value( &storage->_resources, resource));
+   assert( ! mulle_set_get( &storage->_loanedResources, resource));
+
+   if( [self debuggingFlags] & 0x0800)
+      MulleUILog( "retain %@", resource);
+   mulle_set_insert( &storage->_loanedResources, resource);
+}
+
+
+- (void) setResource:(id) resource
+              forKey:(MulleUIResourceStorageKey_t) key
+{
+   [self assignResource:resource
+                 forKey:key];
+   [self retainResource:resource];
+}
+
+
+- (void) releaseResource:(id) resource
+{
+   struct MulleUIResourceStorage   *storage = [self _resourceStorage];
+
+   assert( mulle_set_get( &storage->_loanedResources, resource));
+
+   if( [self debuggingFlags] & 0x0800)
+      MulleUILog( "release %@", resource);
+   mulle_set_remove( &storage->_loanedResources, resource);
 }
 
 
@@ -153,38 +210,24 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 }
 
 
+
 - (void) _removeResourceForKey:(MulleUIResourceStorageKey_t) key
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
-   struct mulle_allocator          *allocator;
-   id                              resource;
 
-   resource = _mulle__pointermap_get( &storage->_resources, key);
-   if( resource)
-      mulle_set_remove( &storage->_loanedResources, resource);
-
-   allocator = MulleObjCInstanceGetAllocator( self);
-   _mulle__pointermap_remove( &storage->_resources, key, allocator);
+   _MulleUIResourceMapRemove( self, storage, key);
 }
 
 
 - (void) removeResourceForKey:(MulleUIResourceStorageKey_t) key
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
-   struct mulle_allocator          *allocator;
    id                              resource;
 
-   assert( key);
-
-   resource = _mulle__pointermap_get( &storage->_resources, key);
-   if( resource)
-      mulle_set_remove( &storage->_loanedResources, resource);
-
-   allocator = MulleObjCInstanceGetAllocator( self);
-   if( _mulle__pointermap_remove( &storage->_resources, key, allocator))
-      if( storage->_wasRemovedSelector)
-         [resource performSelector:storage->_wasRemovedSelector
-                        withObject:self];
+   resource = _MulleUIResourceMapRemove( self, storage, key);
+   if( resource && storage->_wasRemovedSelector)
+      [resource performSelector:storage->_wasRemovedSelector
+                     withObject:self];
 }
 
 
@@ -244,6 +287,15 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 
    mulle_set_reset( &storage->_loanedResources);
 
+   // just debuggin code
+   if( [self debuggingFlags] & 0x0800)
+   {
+      mulle__pointermap_for( &storage->_resources, key, resource)
+      {
+         MulleUILog( "remove %@", resource);
+      }
+   }
+
    allocator = MulleObjCInstanceGetAllocator( self);
    if( ! storage->_wasRemovedSelector)
    {
@@ -278,40 +330,5 @@ static int   mulle__pointermap_has_value( struct mulle__pointermap *map, void *r
    return( 0);
 }
 #endif
-
-
-- (void) retainResource:(id) resource
-{
-   struct MulleUIResourceStorage   *storage = [self _resourceStorage];
-
-   assert( mulle__pointermap_has_value( &storage->_resources, resource));
-   assert( ! mulle_set_get( &storage->_loanedResources, resource));
-
-   if( [self debuggingFlags] & 0x0800)
-      MulleUILog( "retain %@", resource);
-   mulle_set_insert( &storage->_loanedResources, resource);
-}
-
-
-- (void) setResource:(id) resource
-              forKey:(MulleUIResourceStorageKey_t) key
-{
-   [self assignResource:resource
-                 forKey:key];
-   [self retainResource:resource];
-}
-
-
-- (void) releaseResource:(id) resource
-{
-   struct MulleUIResourceStorage   *storage = [self _resourceStorage];
-
-   assert( mulle_set_get( &storage->_loanedResources, resource));
-
-   if( [self debuggingFlags] & 0x0800)
-      MulleUILog( "release %@", resource);
-   mulle_set_remove( &storage->_loanedResources, resource);
-}
-
 
 PROTOCOLCLASS_END()

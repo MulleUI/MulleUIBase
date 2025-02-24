@@ -224,9 +224,10 @@ PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
 - (void) _removeResourceForKey:(MulleUIResourceStorageKey_t) key;
 
 // use this to loan an already registered (but not loaned) resource
+// you can not call this twice on a resource
 - (void) retainResource:(id) resource;
 
-// use reposses to turn into a nonretained resource
+// use release to turn into a nonretained resource
 - (void) releaseResource:(id) resource;
 
 - (void) mulleGainAccessToResources          MULLE_OBJC_THREADSAFE_METHOD;
