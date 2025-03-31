@@ -23,20 +23,27 @@ void   mulleui_log_function( char *functionname, char *format, ...);
 #define MulleUICLog( format, ...) \
    mulleui_log_function( (char *) __FUNCTION__, (char *) format, ## __VA_ARGS__)
 
-
-#define MulleUICLogThisFunction() \
-   mulleui_log_function( (char *) __FUNCTION__,  (char *) "")
+#if DEBUG
+# define MulleUICDebugLog( format, ...) \
+   mulleui_log_function( (char *) __FUNCTION__, (char *) format, ## __VA_ARGS__)
+#else
+# define MulleUICDebugLog( format, ...)   do {} while( 0)
+#endif
 
 
 #ifdef __OBJC__
 void   mulleui_log_object_method( id obj, char *method, char *format, ...);
 
-#define MulleUILog( format, ...) \
+
+# define MulleUILog( format, ...) \
    mulleui_log_object_method( self, (char *) __PRETTY_FUNCTION__, (char *) format, ## __VA_ARGS__)
 
-#define MulleUILogThisMethod() \
-   mulleui_log_object_method( self, (char *) __PRETTY_FUNCTION__,  (char *) "")
-
+# if DEBUG
+#  define MulleUIDebugLog( format, ...) \
+   mulleui_log_object_method( self, (char *) __PRETTY_FUNCTION__, (char *) format, ## __VA_ARGS__)
+# else
+#  define MulleUIDebugLog( format, ...)   do {} while( 0)
+# endif
 #endif
 
 
