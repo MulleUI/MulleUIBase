@@ -73,12 +73,22 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
 
 - (void) _finalizeResourceStorage:(struct MulleUIResourceStorage *) storage
 {
-   id     resource;
-   void   *key;
+   id      resource;
+   void    *key;
 
-   mulle__pointermap_for( &storage->_resources, key, resource)
+   mulle__pointerarray_do_flexible( tmp, 16)
    {
-      [resource mullePerformFinalize];
+      mulle__pointermap_for( &storage->_resources, key, resource)
+      {
+         mulle__pointerarray_add( tmp, resource, NULL);
+      }
+
+      // because resources may indirectly modify our storage again, like
+      // unregister themeselves, we need to run this on a copy
+      mulle__pointerarray_for( tmp, resource)
+      {
+         [resource mullePerformFinalize];
+      }
    }
 }
 
@@ -141,11 +151,13 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
    if( storage->_wasRemovedSelector)
       _MulleUIResourceMapRemove( self, storage, key);
 
+   if( [self debuggingFlags] & 0x0800)
+      MulleUILog( "add %@", resource);
+   assert( ! _mulle_objc_object_is_finalized( self));
+
    allocator = MulleObjCInstanceGetAllocator( self);
    _mulle__pointermap_set( &storage->_resources, key, resource, allocator);
 
-   if( [self debuggingFlags] & 0x0800)
-      MulleUILog( "add %@", resource);
 
    if( storage->_wasAddedSelector)
       [resource performSelector:storage->_wasAddedSelector
@@ -162,6 +174,8 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
 
    if( [self debuggingFlags] & 0x0800)
       MulleUILog( "retain %@", resource);
+
+   assert( ! _mulle_objc_object_is_finalized( self));
    mulle_set_insert( &storage->_loanedResources, resource);
 }
 

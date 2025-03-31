@@ -4,6 +4,11 @@
 #include <stdio.h>
 
 
+//
+// TODO: figure out why %#@ needs to be threadsafe and how we can ensure
+//       that %@ is not used, which would not be threadsafe. There is
+//       something missing in there.
+//
 void   mulleui_log( char *format, ...);
 
 void   mulleui_log_function( char *functionname, char *format, ...);

@@ -14,8 +14,10 @@ set( SOURCES
 src/CGAffineTransform+UTF8String.m
 src/CGBitmap+UTF8String.m
 src/CGContentMode+UTF8String.m
+src/CGFrameInfo+UTF8String.m
 src/CGGeometry+UTF8String.m
 src/MulleUIResourceMap.m
+src/UIEdgeInsets+UTF8String.m
 src/UIGraphicsBackend.m
 src/mulle-pointerarray+ObjC.m
 src/mulle-time+UTF8String.m

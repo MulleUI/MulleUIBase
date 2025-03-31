@@ -11,9 +11,9 @@ endif()
 # contents are derived from the file locations
 
 set( INCLUDE_DIRS
-src
-src/generic
 src/reflect
+src/generic
+src
 )
 
 #
@@ -57,12 +57,15 @@ set( PUBLIC_HEADERS
 src/CGAffineTransform+UTF8String.h
 src/CGBitmap+UTF8String.h
 src/CGContentMode+UTF8String.h
+src/CGFrameInfo+UTF8String.h
 src/CGGeometry+UTF8String.h
 src/MulleCursorProtocol.h
 src/MulleObjCLoader+MulleUIBase.h
 src/MullePointHistory.h
 src/MulleUIBase.h
 src/MulleUIResourceMap.h
+src/UIEdgeInsets+UTF8String.h
+src/UIEdgeInsets.h
 src/UIGraphicsBackend.h
 src/UIGraphicsDrawing.h
 src/UILayoutContext.h

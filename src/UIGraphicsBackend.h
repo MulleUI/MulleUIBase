@@ -69,3 +69,11 @@ static inline int
 {
    return( backend == UIGraphicsBackendGL3 || backend == UIGraphicsBackendGL3_2);
 }
+
+
+@protocol UIOSGraphicsContext
+
+@property( assign, readonly) UIGraphicsBackend   backend;
+
+@end
+
