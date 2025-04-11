@@ -18,6 +18,7 @@
 #import "MulleCursorProtocol.h"
 #import "MulleObjCLoader+MulleUIBase.h"
 #import "MullePointHistory.h"
+#import "MulleUINamedObject.h"
 #import "MulleUIResourceMap.h"
 #import "UIEdgeInsets+UTF8String.h"
 #import "UIEdgeInsets.h"

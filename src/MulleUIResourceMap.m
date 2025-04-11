@@ -135,14 +135,28 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
 }
 
 
-- (void) assignResource:(id) resource
-                 forKey:(MulleUIResourceStorageKey_t) key
+- (void) _assignResource:(id) resource
+                  forKey:(MulleUIResourceStorageKey_t) key
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
    struct mulle_allocator          *allocator;
 
    assert( key);
    assert( resource);
+
+   if( [self debuggingFlags] & 0x0800)
+      MulleUILog( "add %@", resource);
+
+   allocator = MulleObjCInstanceGetAllocator( self);
+   _mulle__pointermap_set( &storage->_resources, key, resource, allocator);
+}
+
+
+- (void) assignResource:(id) resource
+                 forKey:(MulleUIResourceStorageKey_t) key
+{
+   struct MulleUIResourceStorage   *storage = [self _resourceStorage];
+
    assert( ! storage->_wasAddedSelector
            || [resource respondsToSelector:storage->_wasAddedSelector]);
    assert( ! storage->_wasRemovedSelector
@@ -151,17 +165,26 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
    if( storage->_wasRemovedSelector)
       _MulleUIResourceMapRemove( self, storage, key);
 
-   if( [self debuggingFlags] & 0x0800)
-      MulleUILog( "add %@", resource);
+   [self _assignResource:resource
+                  forKey:key];
+
+   // this assert is here, because in CGContext we do want to assign a
+   // resource during finalization. If this gets painful too often,
+   // "just" comment it out
    assert( ! _mulle_objc_object_is_finalized( self));
-
-   allocator = MulleObjCInstanceGetAllocator( self);
-   _mulle__pointermap_set( &storage->_resources, key, resource, allocator);
-
 
    if( storage->_wasAddedSelector)
       [resource performSelector:storage->_wasAddedSelector
                      withObject:self];
+}
+
+
+// set and forget, does not retain
+- (void) assignResource:(id) resource
+{
+   if( resource)
+      [self assignResource:resource
+                    forKey:(MulleUIResourceStorageKey_t) resource];
 }
 
 
@@ -204,16 +227,11 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
 // set and forget, retains resource
 - (void) addResource:(id) resource
 {
-   [self setResource:resource
-              forKey:(MulleUIResourceStorageKey_t) resource];
-}
-
-// set and forget, does not retain
-- (void) assignResource:(id) resource
-{
-   [self assignResource:resource
+   if( resource)
+      [self setResource:resource
                  forKey:(MulleUIResourceStorageKey_t) resource];
 }
+
 
 
 - (id) resourceForKey:(MulleUIResourceStorageKey_t) key
@@ -242,6 +260,13 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
    if( resource && storage->_wasRemovedSelector)
       [resource performSelector:storage->_wasRemovedSelector
                      withObject:self];
+}
+
+
+- (void) removeResource:(id) resource
+{
+   if( resource)
+      [self removeResourceForKey:(MulleUIResourceStorageKey_t) resource];
 }
 
 

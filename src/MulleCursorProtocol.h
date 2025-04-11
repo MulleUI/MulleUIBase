@@ -33,20 +33,32 @@ static inline BOOL   MulleCursorPositionIsResolved( MulleCursorPosition pos)
 #define MulleCursorPositionMax   MulleCursorPositionMake( INTPTR_MAX, INTPTR_MAX)
 
 
-   
+#define MulleCursorIvars                             
+
+#define MulleCursorProperties                                   \
+   @property( assign, getter=isEditing) BOOL    editing;        \
+   @property( assign) MulleCursorPosition       cursorPosition
+
+// support for -copy : we dont copy target/action/click and state
+#define MulleCursorCopy( dst, src)                              \
+   do                                                           \
+   {                                                            \
+      (dst)->_editing        = (src)->_editing;                 \
+      (dst)->_cursorPosition = (src)->_cursorPosition;          \
+   }                                                            \
+   while( 0)
+ 
+#define MulleCursorInterface                  
+#define MulleCursorImplementation             
+
 //
 // if editable and in focus, will draw a caret/cursor
 // cursor position as row/column
 //
-#define MULLE_CURSOR_PROPERTIES                                 \
-   @property( assign, getter=isEditing) BOOL    editing;        \
-   @property( assign) MulleCursorPosition       cursorPosition
-
-
 
 @protocol MulleCursor
 
-MULLE_CURSOR_PROPERTIES;
+MulleCursorProperties;
 
 - (MulleCursorPosition) cursorPositionForPoint:(CGPoint) mouseLocation;
 

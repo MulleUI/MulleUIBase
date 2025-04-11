@@ -63,6 +63,7 @@ src/MulleCursorProtocol.h
 src/MulleObjCLoader+MulleUIBase.h
 src/MullePointHistory.h
 src/MulleUIBase.h
+src/MulleUINamedObject.h
 src/MulleUIResourceMap.h
 src/UIEdgeInsets+UTF8String.h
 src/UIEdgeInsets.h

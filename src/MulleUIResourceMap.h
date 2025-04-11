@@ -212,6 +212,8 @@ PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
 // set and forget, does not retain
 - (void) assignResource:(id) resource;
 
+- (void) removeResource:(id) resource;
+
 // this will also release the resource if it was retained
 - (void) removeResourceForKey:(MulleUIResourceStorageKey_t) key;
 
@@ -219,6 +221,10 @@ PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
 
 // check if resource is present
 - (BOOL) containsResource:(id) search;
+
+// will not callback
+- (void) _assignResource:(id) resource
+                  forKey:(MulleUIResourceStorageKey_t) key;
 
 // will not callback
 - (void) _removeResourceForKey:(MulleUIResourceStorageKey_t) key;
