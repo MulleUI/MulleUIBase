@@ -56,6 +56,8 @@ void   mulleui_log( char *format, ...)
       return;
    }   
 
+   assert( ! strstr( format, "%@") || "use %#@ in log functions for no locking code");
+
    mulle_buffer_do_flexible( buffer, tmp, sizeof( tmp))
    {
       if( mulleui_log_prefix_bits & mulleui_log_prefix_time)
@@ -92,6 +94,8 @@ void   mulleui_log_function( char *functionname, char *format, ...)
       fprintf( mulleui_log_fp, "\n");
       return;
    }   
+
+   assert( ! strstr( format, "%@") || "use %#@ in log functions for no locking code");
 
    mulle_buffer_do_flexible( buffer, tmp, sizeof( tmp))
    {
@@ -131,6 +135,8 @@ void   mulleui_log_object_method( id obj, char *method, char *format, ...)
       fprintf( mulleui_log_fp, "\n");
       return;
    }   
+
+   assert( ! strstr( format, "%@") || "use %#@ in log functions for no locking code");
 
    mulle_buffer_do_flexible( buffer, tmp, sizeof( tmp))
    {

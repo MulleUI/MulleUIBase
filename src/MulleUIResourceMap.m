@@ -130,7 +130,7 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
    allocator = MulleObjCInstanceGetAllocator( self);
    _mulle__pointermap_remove( &storage->_resources, key, allocator);
    if( [self debuggingFlags] & 0x0800)
-      MulleUILog( "remove %@", resource);
+      MulleUILog( "remove %#@", resource);
    return( resource);
 }
 
@@ -145,7 +145,7 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
    assert( resource);
 
    if( [self debuggingFlags] & 0x0800)
-      MulleUILog( "add %@", resource);
+      MulleUILog( "add %#@", resource);
 
    allocator = MulleObjCInstanceGetAllocator( self);
    _mulle__pointermap_set( &storage->_resources, key, resource, allocator);
@@ -196,7 +196,7 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
    assert( ! mulle_set_get( &storage->_loanedResources, resource));
 
    if( [self debuggingFlags] & 0x0800)
-      MulleUILog( "retain %@", resource);
+      MulleUILog( "retain %#@", resource);
 
    assert( ! _mulle_objc_object_is_finalized( self));
    mulle_set_insert( &storage->_loanedResources, resource);
@@ -219,7 +219,7 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
    assert( mulle_set_get( &storage->_loanedResources, resource));
 
    if( [self debuggingFlags] & 0x0800)
-      MulleUILog( "release %@", resource);
+      MulleUILog( "release %#@", resource);
    mulle_set_remove( &storage->_loanedResources, resource);
 }
 
@@ -331,7 +331,7 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
    {
       mulle__pointermap_for( &storage->_resources, key, resource)
       {
-         MulleUILog( "remove %@", resource);
+         MulleUILog( "remove %#@", resource);
       }
    }
 

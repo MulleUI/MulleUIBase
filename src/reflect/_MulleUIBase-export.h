@@ -25,6 +25,7 @@
 #import "UIGraphicsBackend.h"
 #import "UIGraphicsDrawing.h"
 #import "UILayoutContext.h"
+#import "UITextTypes.h"
 
 
 #endif

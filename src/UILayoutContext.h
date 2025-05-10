@@ -45,35 +45,215 @@
 
 @protocol UILayoutContext <NSObject>
 
+// Parameters that influence the layout values being calculated
+
+- (void) setFontSize:(float) size;                 // nvgFontSize
+- (void) setTextAlign:(NSUInteger) align;          // nvgTextAlign
+- (void) setTextLetterSpacing:(float) spacing;     // nvgTextLetterSpacing
+- (void) setTextLineHeight:(float) lineHeight;     // nvgTextLineHeight
+- (void) setLineBreakMode:(NSLineBreakMode) mode;
+
+- (void) useDefaultFont;
+- (void) useFontWithNameUTF8String:(char *) name;
+
+
+//
+// Font metric query ascender, descender, lineheight
+//
+/**
+ * Retrieves the current font metrics for text rendering.
+ *
+ * This method provides essential vertical metrics for the currently selected
+ * font, which are necessary for proper text layout and positioning.
+ *
+ * @return metrics A UITextMetrics structure that will be filled
+ *                 with the font metrics information.
+ *
+ * The metrics include:
+ *
+ *   ascender    - The distance from the baseline to the top of capital letters
+ *   descender   - The distance from the baseline to the bottom of descenders
+ *                 (Note: This is typically a negative value)
+ *   lineHeight  - The recommended distance between baselines for multi-line text
+ *
+ * These values can be visualized as follows:
+ *
+ *   +--------------------------------+  ← Top
+ *   |                                |
+ *   |                                |  ↑
+ *   |                                |  | ascender
+ *   |                                |  |
+ *   +--------------------------------+  ← Baseline
+ *   |                                |  ↓
+ *   |                                |  | descender (negative)
+ *   +--------------------------------+  ← Bottom
+ *   |                                |
+ *   |                                |
+ *   |                                |  ↕ lineHeight (extra spacing to nexz line)
+ *   |                                |
+ *   +--------------------------------+  ← Next Baseline
+ *
+ * @note All metrics are returned in the same units as the current screen
+ *       resolution.
+ *
+ * @note The metrics returned are for the currently selected font. Make sure
+ *       to call this method after setting the desired font and font size.
+ */
+- (struct UITextMetrics) textMetrics;
+
+
+//
+// single line interface
+//
+
+/**
+ * Calculates the bounding rectangle for the specified text.
+ *
+ * This method computes the tight bounding box that encloses the given text
+ * when rendered at the origin (0,0). The bounds include the full extent of
+ * all glyphs, including any overhanging parts that may extend beyond the
+ * logical text position.
+ *
+ * @param bounds A pointer to a CGRect structure that will be filled with the
+ *               calculated bounding box. The rectangle's origin will be
+ *               relative to the text's starting position, with values that
+ *               may be negative to account for descenders and other glyph
+ *               features. If NULL, the bounds will not be returned.
+ * @param text A pointer to the UTF-8 encoded text to measure.
+ * @param length The length of the text in bytes. If 0, the text is assumed
+ *               to be null-terminated.
+ *
+ * @return The horizontal advance of the text (the x position after the
+ *         last character). This is useful for positioning subsequent text
+ *         or determining cursor positions.
+ *
+ * @note This method does not perform text wrapping or line breaking. For
+ *       multi-line text measurement, use getTextRows and measure each row
+ *       separately.
+ */
 - (float) getTextBounds:(CGRect *) bounds
                    text:(char *) text
                  length:(NSUInteger) length;
 
+/**
+ * Calculates the visual bounding rectangle for the specified text.
+ *
+ * This method computes the visual bounding box that encloses the given text
+ * when rendered at the origin (0,0). Unlike getTextBounds, this method
+ * provides a more precise visual boundary by examining the actual rendered
+ * glyph shapes rather than just their logical metrics.
+ *
+ * @param visualBounds A pointer to a CGRect structure that will be filled
+ *                     with the calculated visual bounding box. The rectangle's
+ *                     origin will be relative to the text's starting position.
+ *                     This includes the exact visual extents of all glyphs,
+ *                     capturing overhangs, kerning effects, and other visual
+ *                     characteristics. If NULL, no bounds will be returned.
+ * @param text A pointer to the UTF-8 encoded text to measure.
+ * @param length The length of the text in bytes. If 0, the text is assumed
+ *               to be null-terminated.
+ *
+ * @note This method differs from getTextBounds in that it analyzes the
+ *       actual rendered shapes of glyphs to determine precise visual
+ *       boundaries, which is especially important for fonts with
+ *       significant overhangs or decorative elements. It also includes
+ *       line bounds information for vertical metrics.
+ *
+ * @note This method does not perform text wrapping or line breaking. For
+ *       multi-line text measurement, use getTextRows and measure each row
+ *       separately.
+ *
+ * @note Unlike getTextBounds, this method does not return the horizontal
+ */
 - (void) getTextVisualBounds:(CGRect *) bounds
                         text:(char *) text
                       length:(NSUInteger) length;
 
-- (NSInteger) getTextRows:(struct UITextRow *) rows
-                    count:(NSUInteger) count
-                     text:(char *) string
-                   length:(NSUInteger) length
-            breakRowWidth:(CGFloat) breakRowWidth;
-
-// ascender, descender, lineheight
-- (void) getTextMetrics:(struct UITextMetrics *) metrics;
-
+/**
+ * Calculates the positions of individual glyphs in the specified text.
+ *
+ * This method determines the position and metrics of each glyph when the
+ * text is rendered at the origin (0,0). It's useful for implementing
+ * features like cursor positioning, text selection, or custom text
+ * rendering effects.
+ *
+ * @param positions A pointer to an array of UIGlyphPosition structures that
+ *                  will be filled with position data for each glyph. Each
+ *                  structure contains the x position of the glyph and a
+ *                  pointer to the character in the original string.
+ * @param count The maximum number of glyph positions to retrieve (size of
+ *              the positions array).
+ * @param text A pointer to the UTF-8 encoded text to analyze.
+ * @param length The length of the text in bytes. If 0, the text is assumed
+ *               to be null-terminated.
+ *
+ * @return The number of glyph positions actually filled in the array. This
+ *         may be less than or equal to the count parameter. Returns 0 if
+ *         the text is empty or if an error occurs.
+ *
+ * @note This method accounts for kerning, ligatures, and other font
+ *       features that affect glyph positioning. The positions returned
+ *       represent the starting point of each glyph.
+ *
+ * @note For multi-byte UTF-8 characters, the position will point to the
+ *       first byte of the character sequence.
+ *
+ * @note This method does not perform text wrapping or line breaking. For
+ *       multi-line text, use getTextRows first and then get glyph positions
+ *       for each row separately.
+ */
 - (NSUInteger) getGlyphPositions:(struct UIGlyphPosition *) positions
                            count:(NSUInteger) count
                             text:(char *) text
                           length:(NSUInteger) length;
 
-- (void) setFontSize:(float) size;    // nvgFontSize
-- (void) setTextAlign:(NSUInteger) align;  // nvgTextAlign
-- (void) setTextLetterSpacing:(float) spacing;    // nvgTextLetterSpacing
-- (void) setTextLineHeight:(float) lineHeight;    // nvgTextLineHeight
 
-- (void) useDefaultFont;
-- (void) useFontWithNameUTF8String:(char *) name;
+//
+// multi line interface
+//
+// You use the multi line interface to break the text into UITextRows first,
+// Then you use UITextRow to examine the actual bounds.
 
+/**
+ * Breaks text into multiple rows based on a maximum width constraint.
+ *
+ * This method wraps the NanoVG text breaking functionality to divide text into
+ * rows that fit within the specified width. It identifies word boundaries
+ * using whitespace and creates optimal line breaks while preserving the
+ * original text formatting.
+ *
+ * In order for this method to work (currently) you must have set the
+ * line break mode to NSLineBreakByWordWrapping.
+ *
+ * @param rows A pointer to an array of UITextRow structures that will be
+ *             filled with the resulting text rows.
+ *             Each row contains pointers to the start and end of the line in
+ *             the original text, as well as the width of the line in pixels.
+ * @param count The maximum number of rows to generate (size of the rows array).
+ * @param text A pointer to the UTF-8 encoded text to be broken into rows.
+ * @param length The length of the text in bytes. If 0, the text is assumed to
+ *             be null-terminated.
+ * @param breakRowWidth The maximum width in points that each row can occupy
+ *             before breaking to the next line.
+ *
+ * @return The number of rows generated. This may be less than or equal to the
+ *         count parameter.
+ *         Returns 0 if the text is empty or if an error occurs.
+ *
+ * @note This method preserves whitespace and honors explicit line breaks ('\n').
+ *       If a single word is wider than breakRowWidth, it will be placed on its
+ *       own line. The method does not hyphenate words or break words in the
+ *       middle.
+ */
+- (NSInteger) getTextRows:(struct UITextRow *) outputRows
+                    count:(NSUInteger) maxCount
+                     text:(char *) string
+                   length:(NSUInteger) length
+            breakRowWidth:(CGFloat) breakRowWidth;
+
+// after you uses getTextRows: to calculate the rows array, you can then
+// calculate the row bounds for all rows
+- (CGRect) boundsOfTextRows:(struct UITextRow *) rows
+                      count:(NSUInteger) count;
 @end
 

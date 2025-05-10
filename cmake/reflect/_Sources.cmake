@@ -20,6 +20,7 @@ src/MulleUINamedObject.m
 src/MulleUIResourceMap.m
 src/UIEdgeInsets+UTF8String.m
 src/UIGraphicsBackend.m
+src/UITextTypes.m
 src/mulle-pointerarray+ObjC.m
 src/mulle-time+UTF8String.m
 src/mulleui-debug.m

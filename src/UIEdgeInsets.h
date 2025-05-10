@@ -23,6 +23,14 @@ static inline CGRect   UIEdgeInsetsInsetRect( CGRect rect, UIEdgeInsets insets)
 }
 
 
+
+static inline CGRect   CGRectInsetWithInsets( CGRect rect, UIEdgeInsets insets)
+{
+   return( MulleEdgeInsetsInsetRect( insets, rect));
+}
+
+
+
 static inline CGRect   UIEdgeInsetsExtrudeRect( CGRect rect, UIEdgeInsets insets)
 {
 	return( MulleEdgeInsetsExtrudeRect( insets, rect));
