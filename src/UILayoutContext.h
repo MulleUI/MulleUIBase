@@ -54,7 +54,7 @@
 - (void) setLineBreakMode:(NSLineBreakMode) mode;
 
 - (void) useDefaultFont;
-- (void) useFontWithNameUTF8String:(char *) name;
+- (BOOL) useFontWithNameUTF8String:(char *) name;
 
 
 //
@@ -66,14 +66,13 @@
  * This method provides essential vertical metrics for the currently selected
  * font, which are necessary for proper text layout and positioning.
  *
- * @return metrics A UITextMetrics structure that will be filled
+ * @return metrics A CGTextMetrics structure that will be filled
  *                 with the font metrics information.
  *
  * The metrics include:
  *
  *   ascender    - The distance from the baseline to the top of capital letters
  *   descender   - The distance from the baseline to the bottom of descenders
- *                 (Note: This is typically a negative value)
  *   lineHeight  - The recommended distance between baselines for multi-line text
  *
  * These values can be visualized as follows:
@@ -85,11 +84,11 @@
  *   |                                |  |
  *   +--------------------------------+  ← Baseline
  *   |                                |  ↓
- *   |                                |  | descender (negative)
+ *   |                                |  | descender
  *   +--------------------------------+  ← Bottom
  *   |                                |
  *   |                                |
- *   |                                |  ↕ lineHeight (extra spacing to nexz line)
+ *   |                                |  ↕ lineHeight (extra spacing to next line)
  *   |                                |
  *   +--------------------------------+  ← Next Baseline
  *
@@ -99,7 +98,7 @@
  * @note The metrics returned are for the currently selected font. Make sure
  *       to call this method after setting the desired font and font size.
  */
-- (struct UITextMetrics) textMetrics;
+- (struct CGTextMetrics) textMetrics;
 
 
 //
@@ -143,15 +142,16 @@
  * provides a more precise visual boundary by examining the actual rendered
  * glyph shapes rather than just their logical metrics.
  *
- * @param visualBounds A pointer to a CGRect structure that will be filled
- *                     with the calculated visual bounding box. The rectangle's
- *                     origin will be relative to the text's starting position.
- *                     This includes the exact visual extents of all glyphs,
- *                     capturing overhangs, kerning effects, and other visual
- *                     characteristics. If NULL, no bounds will be returned.
  * @param text A pointer to the UTF-8 encoded text to measure.
  * @param length The length of the text in bytes. If 0, the text is assumed
  *               to be null-terminated.
+ *
+ * @return A CGRect structure that will be filled
+ *         with the calculated visual bounding box. The rectangle's
+ *         origin will be relative to the text's starting position.
+ *         This includes the exact visual extents of all glyphs,
+ *         capturing overhangs, kerning effects, and other visual
+ *         characteristics. On failure CGRectNull will be returned.
  *
  * @note This method differs from getTextBounds in that it analyzes the
  *       actual rendered shapes of glyphs to determine precise visual
@@ -165,9 +165,8 @@
  *
  * @note Unlike getTextBounds, this method does not return the horizontal
  */
-- (void) getTextVisualBounds:(CGRect *) bounds
-                        text:(char *) text
-                      length:(NSUInteger) length;
+- (CGRect) visualBoundsOfText:(char *) text
+                        length:(NSUInteger) length;
 
 /**
  * Calculates the positions of individual glyphs in the specified text.

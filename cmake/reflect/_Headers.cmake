@@ -59,6 +59,7 @@ src/CGBitmap+UTF8String.h
 src/CGContentMode+UTF8String.h
 src/CGFrameInfo+UTF8String.h
 src/CGGeometry+UTF8String.h
+src/CGPath+UTF8String.h
 src/MulleCursorProtocol.h
 src/MulleObjCLoader+MulleUIBase.h
 src/MullePointHistory.h

@@ -16,6 +16,7 @@ src/CGBitmap+UTF8String.m
 src/CGContentMode+UTF8String.m
 src/CGFrameInfo+UTF8String.m
 src/CGGeometry+UTF8String.m
+src/CGPath+UTF8String.m
 src/MulleUINamedObject.m
 src/MulleUIResourceMap.m
 src/UIEdgeInsets+UTF8String.m

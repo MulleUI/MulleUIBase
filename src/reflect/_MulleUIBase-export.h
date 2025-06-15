@@ -15,6 +15,7 @@
 
 #import "CGContentMode+UTF8String.h"
 #import "CGFrameInfo+UTF8String.h"
+#import "CGPath+UTF8String.h"
 #import "MulleCursorProtocol.h"
 #import "MulleObjCLoader+MulleUIBase.h"
 #import "MullePointHistory.h"

@@ -287,54 +287,6 @@ static inline uintptr_t
 }
 
 
-/**
- * Retrieves the current font metrics for text rendering.
- *
- * This method provides essential vertical metrics for the currently selected
- * font, which are necessary for proper text layout and positioning.
- *
- * @param metrics A pointer to a UITextMetrics structure that will be filled
- *                with the font metrics information. If NULL, the method returns
- *                without doing anything.
- *
- * The metrics include:
- *
- *   ascender    - The distance from the baseline to the top of capital letters
- *   descender   - The distance from the baseline to the bottom of descenders
- *                 (Note: This is typically a negative value)
- *   lineHeight  - The total height of the font (ascender - descender)
- *
- * These values can be visualized as follows:
- *
- *   +--------------------------------+  ← Top
- *   |                                |
- *   |                                |  ↑
- *   |                                |  | ascender
- *   |                                |  |
- *   +--------------------------------+  ← Baseline
- *   |                                |  ↓
- *   |                                |  | descender (negative)
- *   +--------------------------------+  ← Bottom
- *                                       ↕ lineHeight (ascender - descender)
- *
- * @note For proper line spacing in multi-line text, you typically need to add
- *       additional leading (space) between lines. A common practice is to use
- *       lineHeight * 1.2 or similar for the distance between baselines.
- *
- * @note All metrics are returned in the same coordinate space as other NanoVG
- *       drawing operations. The device pixel ratio is already accounted for
- *       internally, so no additional conversion is needed.
- *
- * @note The metrics returned are for the currently selected font. Make sure
- *       to call this method after setting the desired font and font size.
- */
-struct UITextMetrics
-{
-   float   ascender;
-   float   descender;
-   float   lineHeight;
-};
-
 
 /*
 struct UITextVisualBounds
