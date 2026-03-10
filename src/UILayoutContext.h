@@ -43,20 +43,56 @@
 #import "UITextTypes.h"
 
 
+@protocol UILayoutContext;
+
+// this is passed from UIView to layers for layout
+// Layers need to know about this now
+struct UILayoutInfo
+{
+   CGRect                rect;
+   UIEdgeInsets          padding;
+   id <UILayoutContext>  context;
+};
+
+
+static inline struct UILayoutInfo
+   UILayoutInfoMake( CGRect rect,
+                     UIEdgeInsets padding,
+                     id <UILayoutContext>  context)
+{
+   return( (struct UILayoutInfo)
+            {
+               .rect    = rect,
+               .padding = padding,
+               .context = context
+            });
+}
+
+
+
 @protocol UILayoutContext <NSObject>
 
 // Parameters that influence the layout values being calculated
 
 - (void) setFontSize:(float) size;                 // nvgFontSize
-- (void) setTextAlign:(NSUInteger) align;          // nvgTextAlign
+- (void) setCombinedTextAlignment:(NSUInteger) align;          // nvgTextAlign
 - (void) setTextLetterSpacing:(float) spacing;     // nvgTextLetterSpacing
 - (void) setTextLineHeight:(float) lineHeight;     // nvgTextLineHeight
+- (void) setTextAlignment:(UITextAlignment) align;          // nvgTextAlign
 - (void) setLineBreakMode:(NSLineBreakMode) mode;
 
 - (void) useDefaultFont;
 - (BOOL) useFontWithNameUTF8String:(char *) name;
 
-
+// should memorize current font info and be able to restore later given
+// state. You may assume that you can use CGContextSave( context) and
+// CGContextRestore( context) returning NULL as the state. The state is
+// ephemeral. A -saveGraphicsStates must be followed by a
+// -restoreGraphicsState, you can nest -saveGraphicsState,-restoreGraphicsState
+// but only to small level (say 8) nanovg allows 16, but you dont know who
+// called you
+- (void *) pushGraphicsState;
+- (void) popGraphicsState:(void *) state;
 //
 // Font metric query ascender, descender, lineheight
 //
@@ -180,6 +216,9 @@
  *                  will be filled with position data for each glyph. Each
  *                  structure contains the x position of the glyph and a
  *                  pointer to the character in the original string.
+ *                  You therefore need to keep "text" along with these
+ *                  positions and when you change or delete text, then the
+ *                  positions are invalid and should not be accessed.
  * @param count The maximum number of glyph positions to retrieve (size of
  *              the positions array).
  * @param text A pointer to the UTF-8 encoded text to analyze.
@@ -228,6 +267,9 @@
  *             filled with the resulting text rows.
  *             Each row contains pointers to the start and end of the line in
  *             the original text, as well as the width of the line in pixels.
+ *             You therefore need to keep "text" along with these
+ *             rows and when you change or delete text, then the
+ *             rows are invalid and should not be accessed.
  * @param count The maximum number of rows to generate (size of the rows array).
  * @param text A pointer to the UTF-8 encoded text to be broken into rows.
  * @param length The length of the text in bytes. If 0, the text is assumed to
@@ -246,6 +288,7 @@
  */
 - (NSInteger) getTextRows:(struct UITextRow *) outputRows
                     count:(NSUInteger) maxCount
+              textRowSize:(size_t) textRowSize
                      text:(char *) string
                    length:(NSUInteger) length
             breakRowWidth:(CGFloat) breakRowWidth;
@@ -255,4 +298,6 @@
 - (CGRect) boundsOfTextRows:(struct UITextRow *) rows
                       count:(NSUInteger) count;
 @end
+
+
 

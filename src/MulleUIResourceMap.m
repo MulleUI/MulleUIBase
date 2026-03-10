@@ -83,8 +83,8 @@ PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
          mulle__pointerarray_add( tmp, resource, NULL);
       }
 
-      // because resources may indirectly modify our storage again, like
-      // unregister themeselves, we need to run this on a copy
+      // because resources modify our storage again, as they
+      // unregister themselves, we need to run this on a copy
       mulle__pointerarray_for( tmp, resource)
       {
          [resource mullePerformFinalize];
@@ -270,7 +270,7 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
 }
 
 
-- (void) mulleGainAccessToResources
+- (void) mulleGainAccessToResourcesWithUniquingSet:(struct mulle_pointerset *) uniquing
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
    id                              resource;
@@ -278,12 +278,13 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
 
    mulle__pointermap_for( &storage->_resources, key, resource)
    {
-      [resource mulleGainAccess];
+      if( mulle_pointerset_insert( uniquing, resource))
+         [resource mulleGainAccessWithUniquingSet:uniquing];
    }
 }
 
 
-- (void) mulleRelinquishAccessToResources
+- (void) mulleRelinquishAccessToResourcesWithUniquingSet:(struct mulle_pointerset *) uniquing
 {
    struct MulleUIResourceStorage   *storage = [self _resourceStorage];
    id                              resource;
@@ -291,7 +292,8 @@ static id  _MulleUIResourceMapRemove( id <MulleUIResourceMap> self,
 
    mulle__pointermap_for( &storage->_resources, key, resource)
    {
-      [resource mulleRelinquishAccess];
+      if( mulle_pointerset_insert( uniquing, resource))
+         [resource mulleRelinquishAccessWithUniquingSet:uniquing];
    }
 }
 

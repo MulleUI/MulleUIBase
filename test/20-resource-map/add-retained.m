@@ -52,8 +52,8 @@ int   main( void)
 
    @autoreleasepool
    {
-      map = [ResourceMapTest object];
-      [map setResource:[NSObject object]
+      map = [ResourceMapTest instance];
+      [map setResource:[NSObject instance]
                 forKey:(void *) 0x1848];
    }
 

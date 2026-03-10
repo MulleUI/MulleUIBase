@@ -32,5 +32,5 @@ src/mulleui-log.m
 # contents selected with patternfile ??-source--stage2-sources
 #
 set( STAGE2_SOURCES
-src/MulleObjCLoader+MulleUIBase.m
+src/MulleObjCDeps+MulleUIBase.m
 )

@@ -27,12 +27,20 @@ typedef NS_OPTIONS( NSUInteger, UIGraphicsOptions)
    UIGraphicsEdgeAntiAliasing  = 0x1,
    UIGraphicsUseStencilStrokes = 0x2,
    UIGraphicsUseClearType      = 0x4,
-   UIGraphicsUseMSAA           = 0x8
+   UIGraphicsUseMSAA           = 0x8,
+   UIGraphicsTraceDrawCalls    = 0x10,
+   UIGraphicsNoDrawing         = 0x20
 };
 
 #define UIGraphicsDefaultOptions   \
    (UIGraphicsEdgeAntiAliasing|UIGraphicsUseStencilStrokes|UIGraphicsUseClearType)
 
+
+// an ugly positioned here. Thats a debugging flag not a grahics option
+enum
+{
+   UIGraphicsContextTraceDrawCalls = 0x04000000
+};
 
 //
 // this structure is mainly used in demos, where mouse and key info

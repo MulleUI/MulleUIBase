@@ -1,8 +1,8 @@
 #include "include.h"
 
-char   *CGFloat2UTF8String( CGFloat2 value);
-char   *CGFloat3UTF8String( CGFloat3 value);
-char   *CGFloat4UTF8String( CGFloat4 value);
+MULLE_UI_BASE_GLOBAL char   *CGFloat2UTF8String( CGFloat2 value);
+MULLE_UI_BASE_GLOBAL char   *CGFloat3UTF8String( CGFloat3 value);
+MULLE_UI_BASE_GLOBAL char   *CGFloat4UTF8String( CGFloat4 value);
 
 
 

@@ -61,7 +61,7 @@ src/CGFrameInfo+UTF8String.h
 src/CGGeometry+UTF8String.h
 src/CGPath+UTF8String.h
 src/MulleCursorProtocol.h
-src/MulleObjCLoader+MulleUIBase.h
+src/MulleObjCDeps+MulleUIBase.h
 src/MullePointHistory.h
 src/MulleUIBase.h
 src/MulleUINamedObject.h

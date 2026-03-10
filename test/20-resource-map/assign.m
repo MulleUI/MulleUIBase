@@ -50,10 +50,10 @@ int   main( void)
    if( mulle_objc_global_check_universe( __MULLE_OBJC_UNIVERSENAME__) != mulle_objc_universe_is_ok)
       return( 1);
 #endif
-   object = [NSObject object];
+   object = [NSObject instance];
    @autoreleasepool
    {
-      map = [ResourceMapTest object];
+      map = [ResourceMapTest instance];
       [map assignResource:object
                    forKey:(void *) 0x1848];
    }

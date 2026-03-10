@@ -4,7 +4,12 @@
 
 #include <fcntl.h>
 #include <stdio.h>
-#include <sys/file.h>
+#ifndef _WIN32
+# include <sys/file.h>
+#else
+# include <io.h>
+# include <sys/locking.h>
+#endif
 
 @interface NSObject( Future)
 
@@ -37,7 +42,11 @@ char *MulleUIUniquelySequencedFilename( char *name, char *extension)
    // This means that with POSIX record locks (fcntl), it is possible to
    // synchronize processes, but not threads.
 
+#ifdef _WIN32
+   _locking( fd, _LK_LOCK, 1);
+#else
    flock( fd, LOCK_EX);
+#endif
 
    fp = fdopen(fd, "r+");
    if( ! fp)
@@ -52,7 +61,11 @@ char *MulleUIUniquelySequencedFilename( char *name, char *extension)
    if( fprintf( fp, "%tu\n", count) < 0)
       abort();
 
+#ifdef _WIN32
+   _locking( fd, _LK_UNLCK, 1);
+#else
    flock( fd, LOCK_UN);
+#endif
    fclose( fp);
 
    sep       = extension ? "." : "";

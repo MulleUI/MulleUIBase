@@ -63,7 +63,7 @@
 //
 // static MulleUIResourceStorageKeyDefine( Terminal);
 //
-// foo = [Foo object];
+// foo = [Foo instance];
 // [[UIApplication sharedInstance] setResource:foo
 //                                      forKey:MulleUIResourceStorageKey( Terminal)];
 //
@@ -135,15 +135,16 @@ typedef struct { char whatevs; }  *MulleUIResourceStorageKey_t;
 //    [super dealloc];
 // }
 //
-// - (void) mulleGainAccess
+// - (void) mulleGainAccessToResourcesWithUniquingSet:(struct mulle_pointerset *) uniquing
 //   {
-//      self = [super mulleGainAccess];
-//      [self mulleGainAccessToResources];
+//      [super mulleGainAccessToResourcesWithUniquingSet:uniquing];
+//      [self mulleRelinquishAccessToResourcesWithUniquingSet:uniquing];
 //   }
-// - (void) mulleRelinquishAccess
+//
+// - (void) mulleRelinquishAccessWithUniquingSet:(struct mulle_pointerset *) uniquing
 //   {
-//      self = [super mulleRelinquishAccess];
-//      [self mulleRelinquishAccessToResources];
+//      [self mulleRelinquishAccessToResourcesWithUniquingSet:uniquing];
+//      [super mulleRelinquishAccessWithUniquingSet:uniquing];
 //   }
 //
 // @end
@@ -236,7 +237,8 @@ PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
 // use release to turn into a nonretained resource
 - (void) releaseResource:(id) resource;
 
-- (void) mulleGainAccessToResources          MULLE_OBJC_THREADSAFE_METHOD;
-- (void) mulleRelinquishAccessToResources    MULLE_OBJC_THREADSAFE_METHOD;
+- (void) mulleGainAccessToResourcesWithUniquingSet:(struct mulle_pointerset *) uniquing          MULLE_OBJC_THREADSAFE_METHOD;
+- (void) mulleRelinquishAccessToResourcesWithUniquingSet:(struct mulle_pointerset *) uniquing    MULLE_OBJC_THREADSAFE_METHOD;
+
 
 PROTOCOLCLASS_END()

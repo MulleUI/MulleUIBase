@@ -70,8 +70,8 @@ void   mulle_buffer_add_cgpath_utf8string( struct mulle_buffer *buffer, CGPath *
       case CGPathLineCommand:
          temp_f += 2;
          break;
-      case CGPathArcCommand:
-         temp_f += 6;
+      case CGPathCircleSegmentCommand:
+         temp_f += 4;
          break;
       case CGPathQuadCommand:
          temp_f += 4;
@@ -123,9 +123,9 @@ void   mulle_buffer_add_cgpath_utf8string( struct mulle_buffer *buffer, CGPath *
          f += 2;
          break;
 
-      case CGPathArcCommand:
-         mulle_buffer_sprintf(buffer, "A %.2f %.2f %.2f %.2f %.2f %.2f",
-                             *f, *(f+1), *(f+2), *(f+3), *(f+4), *(f+5));
+      case CGPathCircleSegmentCommand:
+         mulle_buffer_sprintf(buffer, "C %.2f %.2f %.2f %.2f",
+                             *f, *(f+1), *(f+2), *(f+3));
          f += 6;
          break;
 

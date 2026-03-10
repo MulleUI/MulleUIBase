@@ -6,8 +6,8 @@
 #include "include.h"
 
 
-char   *CGPixelPointUTF8String(CGPixelPoint point);
-char   *CGPixelRectUTF8String( CGPixelRect rect);
+MULLE_UI_BASE_GLOBAL char   *CGPixelPointUTF8String(CGPixelPoint point);
+MULLE_UI_BASE_GLOBAL char   *CGPixelRectUTF8String( CGPixelRect rect);
 
 
 static inline char   *CGPixelSizeUTF8String( CGPixelSize size)

@@ -6,61 +6,42 @@
 #include <stdint.h>
 
 
-// MEMO: this used to be a "C" header, if we need it like this again
-//       move NS_ENUMs to UILayoutContext
-
-// not a string in MulleUI
-// TODO: rename or at least alias the k constants
-typedef NS_ENUM( NSUInteger, CATextLayerAlignmentMode)
+// there is no CAAlignment in mulle-layout
+typedef NS_ENUM( NSUInteger, UITextAlignment)
 {
-   CAAlignmentLeft = 0,
-   CAAlignmentRight,
-   CAAlignmentCenter
-
-   // kCAAlignmentJustified,
-   // kCAAlignmentNatural,
+   UITextAlignmentLeft   = 0x0,
+   UITextAlignmentRight  = 0x1,
+   UITextAlignmentCenter = 0x2,
+   // UITextAlignmentLeftJustified,
+   // UITextAlignmentLeftNatural,
 };
 
-#define kCAAlignmentLeft    CAAlignmentLeft
-#define kCAAlignmentRight   CAAlignmentRight
-#define kCAAlignmentCenter  CAAlignmentCenter
+extern NS_ENUM_TABLE( UITextAlignment, 3);
 
-extern NS_ENUM_TABLE( CATextLayerAlignmentMode, 3);
 
-static inline char   *CATextLayerAlignmentModeUTF8String( CATextLayerAlignmentMode mode)
+static inline char   *UITextAlignmentUTF8String( UITextAlignment mode)
 {
-   return( NS_ENUM_PRINT( CATextLayerAlignmentMode, mode));
+   return( NS_ENUM_PRINT( UITextAlignment, mode));
 }
 
-
+// so these bits could be merged with above if so desired,
 //
-// MEMO: this type doesn't exist in iOS
-//
-typedef NS_ENUM( NSUInteger, CATextLayerVerticalAlignmentMode)
+typedef NS_ENUM( NSUInteger, UITextVerticalAlignment)
 {
-   MulleTextVerticalAlignmentMiddle = 0,        // default
-   MulleTextVerticalAlignmentBaseline,
-   MulleTextVerticalAlignmentBoundsMiddle,      // only for single line
-   MulleTextVerticalAlignmentVisualMiddle,
-   MulleTextVerticalAlignmentTop,
-   MulleTextVerticalAlignmentBottom
+   UITextAlignmentBaseline     = 0,  // baseline centered (default)
+   UITextAlignmentTop          = 1,
+   UITextAlignmentBottom       = 2,
+   UITextAlignmentMiddle       = 3,
+   UITextAlignmentFill         = 4   // special: font size = canvas height
 };
 
+extern NS_ENUM_TABLE( UITextVerticalAlignment, 5);
 
-extern NS_ENUM_TABLE( CATextLayerVerticalAlignmentMode, 6);
 
-static inline char   *CATextLayerVerticalAlignmentModeUTF8String( CATextLayerVerticalAlignmentMode mode)
+static inline char   *UITextVerticalAlignmentUTF8String( UITextVerticalAlignment mode)
 {
-   return( NS_ENUM_PRINT( CATextLayerVerticalAlignmentMode, mode));
+   return( NS_ENUM_PRINT( UITextVerticalAlignment, mode));
 }
-
-
-struct CATextLayerRowGlyphs
-{
-   struct mulle_structarray   glyphArray;
-   struct UIGlyphPosition     *glyphs;
-   NSUInteger                 nGlyphs;
-};
 
 
 
@@ -350,7 +331,9 @@ static inline void
 }
 */
 
-// same as NVGtextRow except for const
+// This is fairly the same as NVGtextRow except, that we don't use pointers
+// but "byte" offsets. So not UTF8 character count offsets or glyph count
+// offsets but address...
 /*
  * UITextRow .width vs. Bounding Box Width (maxx - minx)
  *
@@ -415,23 +398,20 @@ static inline void
  */
 struct UITextRow
 {
-   char    *start;      // Pointer to the input text where the row starts.
-   char    *end;        // Pointer to the input text where the row ends (one past the last character).
-   char    *next;       // Pointer to the beginning of the next row.
-   float   width;       // Advancement width of the row.
-   float   minx, maxx;  // Actual bounds of the row.
+   NSRange   range;          // range as index into char * (UTF8)
+   float     width;          // Advancement width of the row.
+   float     minx, maxx;     // Actual bounds of the row.
 };
 
-
-static inline char   *UITextRowGetUTF8Characters( struct UITextRow *row)
+static inline char   *UITextRowGetUTF8Characters( struct UITextRow *row, char *text)
 {
-   return( row ? row->start : NULL);
+   return( (row && text) ? &text[ row->range.location] : NULL);
 }
 
 
 static inline NSUInteger   UITextRowGetLength( struct UITextRow *row)
 {
-   return( row ? row->end - row->start : 0);
+   return( row ? row->range.length : 0);
 }
 
 #endif

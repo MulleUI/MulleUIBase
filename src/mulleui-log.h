@@ -9,8 +9,10 @@
 //       that %@ is not used, which would not be threadsafe. There is
 //       something missing in there.
 //
+MULLE_UI_BASE_GLOBAL
 void   mulleui_log( char *format, ...);
 
+MULLE_UI_BASE_GLOBAL
 void   mulleui_log_function( char *functionname, char *format, ...);
 
 // gotta cast because of "const" <argh>
@@ -32,6 +34,8 @@ void   mulleui_log_function( char *functionname, char *format, ...);
 
 
 #ifdef __OBJC__
+
+MULLE_UI_BASE_GLOBAL
 void   mulleui_log_object_method( id obj, char *method, char *format, ...);
 
 

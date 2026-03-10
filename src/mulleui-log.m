@@ -4,9 +4,13 @@
 #import "import-private.h"
 
 
+MULLE_UI_BASE_GLOBAL_VAR
 unsigned int   mulleui_log_prefix_bits = 0x1F;
+
+MULLE_UI_BASE_GLOBAL_VAR
 unsigned int   mulleui_log_suppressor  = 0;
 
+MULLE_UI_BASE_GLOBAL_VAR
 FILE           *mulleui_log_fp; // not compiletime constant         = stderr;
 
 

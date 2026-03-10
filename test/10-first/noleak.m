@@ -59,19 +59,22 @@ static MulleUIResourceStorageKeyDefine( Terminal);
 }
 
 
-- (void) mulleGainAccess
+- (void) mulleGainAccessWithUniquingSet:(struct mulle_pointerset *) uniquing
 {
-   [super mulleGainAccess];
-   [self mulleGainAccessToResources];
+   assert( mulle_pointerset_get( uniquing, self) == self);
+
+   [super mulleGainAccessWithUniquingSet:uniquing];
+   [self mulleGainAccessToResourcesWithUniquingSet:uniquing];
 }
 
 
-- (void) mulleRelinquishAccess
+- (void) mulleRelinquishAccessWithUniquingSet:(struct mulle_pointerset *) uniquing
 {
-   [self mulleRelinquishAccessToResources];
-   [super mulleRelinquishAccess];
-}
+   assert( mulle_pointerset_get( uniquing, self) == self);
 
+   [self mulleRelinquishAccessToResourcesWithUniquingSet:uniquing];
+   [super mulleRelinquishAccessWithUniquingSet:uniquing];
+}
 
 @end
 
@@ -117,8 +120,8 @@ int   main( int argc, char *argv[])
    // crash
    @autoreleasepool
    {
-      foo      = [Foo object];
-      terminal = [Terminal object];
+      foo      = [Foo instance];
+      terminal = [Terminal instance];
       [foo setResource:terminal
                 forKey:MulleUIResourceStorageKey( Terminal)];
       mulle_printf( "%@\n", foo);
