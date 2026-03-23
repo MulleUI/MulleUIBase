@@ -75,5 +75,8 @@ static inline int
 
 @property( assign, readonly) UIGraphicsBackend   backend;
 
+@optional
+- (void *) backendDevicePointer;   // D3D11 device, Vulkan device, etc.
+
 @end
 
