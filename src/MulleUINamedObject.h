@@ -48,6 +48,7 @@ PROTOCOLCLASS_INTERFACE( MulleUINamedObject, NSObject)
 @optional
 - (char *) UTF8String;
 - (char *) nonLockingUTF8String        MULLE_OBJC_THREADSAFE_METHOD;
+- (char *) colorizerPrefixUTF8String   MULLE_OBJC_THREADSAFE_METHOD;
 
 PROTOCOLCLASS_END()
 

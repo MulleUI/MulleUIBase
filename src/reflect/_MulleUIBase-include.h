@@ -16,7 +16,7 @@
 
 // To remove the following dependency (headers and library) completely:
 //   `mulle-sde dependency remove mulle-gfx`
-// (Use 2EE255CD-AA27-42D9-9E07-4E2966018D2C instead of mulle-gfx, if there are duplicate entries)
+// (Use 844B4E94-1C27-447F-9B99-C4B575E3A752 instead of mulle-gfx, if there are duplicate entries)
 //
 // You can tweak the following #include with these commands:
 //    remove #include: `mulle-sde dependency mark mulle-gfx no-header`

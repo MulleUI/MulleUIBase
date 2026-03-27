@@ -16,7 +16,8 @@ typedef NS_ENUM( NSUInteger, UITextAlignment)
    // UITextAlignmentLeftNatural,
 };
 
-extern NS_ENUM_TABLE( UITextAlignment, 3);
+MULLE_UI_BASE_GLOBAL
+NS_ENUM_TABLE( UITextAlignment, 3);
 
 
 static inline char   *UITextAlignmentUTF8String( UITextAlignment mode)
@@ -35,7 +36,9 @@ typedef NS_ENUM( NSUInteger, UITextVerticalAlignment)
    UITextAlignmentFill         = 4   // special: font size = canvas height
 };
 
-extern NS_ENUM_TABLE( UITextVerticalAlignment, 5);
+
+MULLE_UI_BASE_GLOBAL
+NS_ENUM_TABLE( UITextVerticalAlignment, 5);
 
 
 static inline char   *UITextVerticalAlignmentUTF8String( UITextVerticalAlignment mode)
@@ -51,7 +54,8 @@ typedef NS_ENUM( NSUInteger, NSLineBreakMode)
    NSLineBreakByWordWrapping
 };
 
-extern NS_ENUM_TABLE( NSLineBreakMode, 2);
+MULLE_UI_BASE_GLOBAL
+NS_ENUM_TABLE( NSLineBreakMode, 2);
 
 static inline char   *NSLineBreakModeUTF8String( NSLineBreakMode mode)
 {
@@ -60,7 +64,7 @@ static inline char   *NSLineBreakModeUTF8String( NSLineBreakMode mode)
 
 
 //
-// UIGlyphPosition is exactly (sans a const) what NVGglyphPosition is, so its
+// struct UIGlyphPosition is exactly (sans a const) what NVGglyphPosition is, so its
 // just/ a typecast internally
 //
 struct UIGlyphPosition

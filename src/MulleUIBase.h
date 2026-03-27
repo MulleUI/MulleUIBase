@@ -29,7 +29,8 @@ typedef NS_OPTIONS( NSUInteger, UIGraphicsOptions)
    UIGraphicsUseClearType      = 0x4,
    UIGraphicsUseMSAA           = 0x8,
    UIGraphicsTraceDrawCalls    = 0x10,
-   UIGraphicsNoDrawing         = 0x20
+   UIGraphicsNoDrawing         = 0x20,
+   UIGraphicsPathOnly          = 0x40
 };
 
 #define UIGraphicsDefaultOptions   \

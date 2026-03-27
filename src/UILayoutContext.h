@@ -212,7 +212,7 @@ static inline struct UILayoutInfo
  * features like cursor positioning, text selection, or custom text
  * rendering effects.
  *
- * @param positions A pointer to an array of UIGlyphPosition structures that
+ * @param positions A pointer to an array of struct UIGlyphPosition structures that
  *                  will be filled with position data for each glyph. Each
  *                  structure contains the x position of the glyph and a
  *                  pointer to the character in the original string.

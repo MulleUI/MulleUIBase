@@ -7,7 +7,7 @@ export MULLE_MATCH_TO_C_C_HEADERS="CGAffineTransform+UTF8String.h:CGBitmap+UTF8S
 #
 #
 #
-export MULLE_CRAFT_PLATFORMS="${MULLE_UNAME}:windows"
+export MULLE_CRAFT_PLATFORMS="${MULLE_UNAME}"
 
 
 #

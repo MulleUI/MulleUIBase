@@ -1,6 +1,7 @@
 #define _GNU_SOURCE
 
 #import "import-private.h"
+#import "mulleui-debug.h"
 
 #include <fcntl.h>
 #include <stdio.h>
