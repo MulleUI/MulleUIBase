@@ -39,7 +39,7 @@
 #import <MulleObjC/NSDebug.h>
 
 
-PROTOCOLCLASS_IMPLEMENTATION( MulleUINamedObject)
+@implementation  MulleUINamedObject
 
 
 static char  *MulleUINamedObjectUTF8String( MulleUINamedObject *self)
@@ -95,5 +95,5 @@ static char  *MulleUINamedObjectUTF8String( MulleUINamedObject *self)
    return( MulleObjC_asprintf( "\033[38;5;%dm", color));
 }
 
-PROTOCOLCLASS_END()
+@end
 

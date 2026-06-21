@@ -149,8 +149,9 @@ typedef struct { char whatevs; }  *MulleUIResourceStorageKey_t;
 //
 // @end
 //
-PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
+@mixin MulleUIResourceMap < NSObject>
 
+@required
 // implement this to return space in your instance
 - (struct MulleUIResourceStorage *) _resourceStorage  MULLE_OBJC_THREADSAFE_METHOD;
 
@@ -241,4 +242,4 @@ PROTOCOLCLASS_INTERFACE( MulleUIResourceMap, NSObject)
 - (void) mulleRelinquishAccessToResourcesWithUniquingSet:(struct mulle_pointerset *) uniquing    MULLE_OBJC_THREADSAFE_METHOD;
 
 
-PROTOCOLCLASS_END()
+@end

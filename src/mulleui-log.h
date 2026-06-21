@@ -5,9 +5,8 @@
 
 
 //
-// TODO: figure out why %#@ needs to be threadsafe and how we can ensure
-//       that %@ is not used, which would not be threadsafe. There is
-//       something missing in there.
+// MEMO: In your format strings do NOT use %@. Do use %-#@ for no-color and
+//       %#@ for color strings, because those are thread-safe
 //
 MULLE_UI_BASE_GLOBAL
 void   mulleui_log( char *format, ...);

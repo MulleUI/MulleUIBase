@@ -39,7 +39,7 @@
 #import "mulleui-log.h"
 
 
-PROTOCOLCLASS_IMPLEMENTATION( MulleUIResourceMap)
+@implementation  MulleUIResourceMap
 
 - (id) _initResourceStorage:(struct MulleUIResourceStorage *) storage
           callbackSelectors:(SEL[ 2]) selector
@@ -372,4 +372,4 @@ static int   mulle__pointermap_has_value( struct mulle__pointermap *map, void *r
 }
 #endif
 
-PROTOCOLCLASS_END()
+@end

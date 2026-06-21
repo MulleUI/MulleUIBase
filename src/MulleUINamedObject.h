@@ -41,8 +41,10 @@
 #import "import.h"
 
 
-PROTOCOLCLASS_INTERFACE( MulleUINamedObject, NSObject)
+@mixin MulleUINamedObject < NSObject>
 
+// TODO: needs not to be implements, as adopting this protocol class will
+//       add the propery automatically
 @property( readonly) char   *nameUTF8String   MULLE_OBJC_THREADSAFE_PROPERTY;
 
 @optional
@@ -50,5 +52,5 @@ PROTOCOLCLASS_INTERFACE( MulleUINamedObject, NSObject)
 - (char *) nonLockingUTF8String        MULLE_OBJC_THREADSAFE_METHOD;
 - (char *) colorizerPrefixUTF8String   MULLE_OBJC_THREADSAFE_METHOD;
 
-PROTOCOLCLASS_END()
+@end
 

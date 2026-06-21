@@ -37,7 +37,7 @@ typedef NS_OPTIONS( NSUInteger, UIGraphicsOptions)
    (UIGraphicsEdgeAntiAliasing|UIGraphicsUseStencilStrokes|UIGraphicsUseClearType)
 
 
-// an ugly positioned here. Thats a debugging flag not a grahics option
+// an ugly positioned here. Thats a debugging flag not a graphics option
 enum
 {
    UIGraphicsContextTraceDrawCalls = 0x04000000
@@ -47,11 +47,27 @@ enum
 // this structure is mainly used in demos, where mouse and key info
 // is used to affect the drawing
 //
+#ifndef UIInputStateMaxKeys
+# define UIInputStateMaxKeys   32
+#endif
+
+#define UIKeyStatesMaxKeys   UIInputStateMaxKeys
+
+
+struct UIKeyStates
+{
+   NSUInteger   _keys[ UIKeyStatesMaxKeys];
+   NSUInteger   _count;
+};
+
+
 struct UIInputState
 {
-   CGPoint     locationInWindow;      // locationInWindow
-   NSUInteger  buttonStates;
-   NSUInteger  keyModifiers;
+   mulle_absolutetime_t   timestamp;
+   CGPoint                locationInWindow;
+   NSUInteger             buttonStates;
+   NSUInteger             keyModifiers;
+   struct UIKeyStates     keyStates;
 };
 
 
@@ -59,12 +75,14 @@ static inline struct UIInputState  UIInputStateMake( CGPoint locationInWindow,
                                                      NSUInteger buttonStates,
                                                      NSUInteger keyModifiers)
 {
-   return( (struct UIInputState) {
-      .locationInWindow  = locationInWindow,
-      .buttonStates      = buttonStates,
-      .keyModifiers      = keyModifiers 
-      });
-}         
+   struct UIInputState  state;
+
+   memset( &state, 0, sizeof( state));
+   state.locationInWindow = locationInWindow;
+   state.buttonStates     = buttonStates;
+   state.keyModifiers     = keyModifiers;
+   return( state);
+}
 
 
 static inline void  UIInputStateInit( struct UIInputState *p,
@@ -75,13 +93,96 @@ static inline void  UIInputStateInit( struct UIInputState *p,
    if( ! p)
       return;
 
+   memset( p, 0, sizeof( *p));
+   p->timestamp         = mulle_absolutetime_now();
    p->locationInWindow  = locationInWindow;
    p->buttonStates      = buttonStates;
    p->keyModifiers      = keyModifiers;
-}         
+}
+
+static inline void  UIInputStateInitWithTimestamp( struct UIInputState *p,
+                                                   mulle_absolutetime_t timestamp,
+                                                   CGPoint locationInWindow,
+                                                   NSUInteger buttonStates,
+                                                   NSUInteger keyModifiers)
+{
+   if( ! p)
+      return;
+
+   memset( p, 0, sizeof( *p));
+   p->timestamp         = timestamp;
+   p->locationInWindow  = locationInWindow;
+   p->buttonStates      = buttonStates;
+   p->keyModifiers      = keyModifiers;
+}
+
 
 static inline void  UIInputStateDone( struct UIInputState *p)
 {
+}
+
+
+static inline struct UIKeyStates *
+   UIInputStateGetKeyStates( struct UIInputState *state)
+{
+   return( &state->keyStates);
+}
+
+
+static inline void   UIKeyStatesInit( struct UIKeyStates *state)
+{
+   state->_count = 0;
+}
+
+
+static inline void   UIKeyStatesReset( struct UIKeyStates *state)
+{
+   state->_count = 0;
+}
+
+
+static inline NSUInteger
+   UIKeyStatesGetPressedKeys( struct UIKeyStates *state,
+                              NSUInteger *keys,
+                              NSUInteger count)
+{
+   NSUInteger   n;
+
+   n = state->_count < count ? state->_count : count;
+   memcpy( keys, state->_keys, n * sizeof( NSUInteger));
+   return( n);
+}
+
+
+static inline void
+   UIKeyStatesHandleKeyDown( struct UIKeyStates *state,
+                             NSUInteger key)
+{
+   NSUInteger   i;
+
+   for( i = 0; i < state->_count; i++)
+      if( state->_keys[ i] == key)
+         return;
+
+   if( state->_count < UIKeyStatesMaxKeys)
+      state->_keys[ state->_count++] = key;
+}
+
+
+static inline void
+   UIKeyStatesHandleKeyUp( struct UIKeyStates *state,
+                           NSUInteger key)
+{
+   NSUInteger   i;
+
+   for( i = 0; i < state->_count; i++)
+   {
+      if( state->_keys[ i] == key)
+      {
+         state->_keys[ i] = state->_keys[ --state->_count];
+         return;
+      }
+   }
 }
 
 

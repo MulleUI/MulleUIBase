@@ -12,7 +12,8 @@
 # include <sys/locking.h>
 #endif
 
-@interface NSObject( Future)
+
+@interface NSObject( Future) < MulleObjCFuture>
 
 - (id) bitmapImage;
 - (BOOL) writeToPNGUTF8String:(char *) s;
