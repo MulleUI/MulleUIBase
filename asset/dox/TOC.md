@@ -47,18 +47,38 @@ Key features include:
   - `UIGraphicsUseMSAA` - Enable multi-sample anti-aliasing
   - `UIGraphicsTraceDrawCalls` - Debug flag to trace draw operations
   - `UIGraphicsNoDrawing` - Disable actual drawing (for measurement only)
+  - `UIGraphicsPathOnly` - Only generate/update path data, skip filling/stroking
 - **Constant:** `UIGraphicsDefaultOptions` - Recommended default flags
+
+#### `struct UIKeyStates`
+- **Purpose:** Tracks currently pressed keyboard keys (up to 32)
+- **Fields:**
+  - `_keys[UIInputStateMaxKeys]` (NSUInteger) - Array of pressed key codes
+  - `_count` (NSUInteger) - Number of currently pressed keys
+- **Functions:**
+  - `UIKeyStatesInit(state)` - Initialize key states
+  - `UIKeyStatesReset(state)` - Reset (clear all) key states
+  - `UIKeyStatesGetPressedKeys(state, keys, count)` - Copy pressed keys into buffer, returns count
+  - `UIKeyStatesHandleKeyDown(state, key)` - Record a key-down event (deduplicates)
+  - `UIKeyStatesHandleKeyUp(state, key)` - Record a key-up event
 
 #### `struct UIInputState`
 - **Purpose:** Captures mouse and keyboard state for interactive drawing/demos
 - **Fields:**
+  - `timestamp` (mulle_absolutetime_t) - Time when input was captured
   - `locationInWindow` (CGPoint) - Mouse position in window coordinates
   - `buttonStates` (NSUInteger) - Bitmask of mouse button states
   - `keyModifiers` (NSUInteger) - Bitmask of modifier keys (Shift, Ctrl, etc.)
+  - `keyStates` (struct UIKeyStates) - Currently pressed keys
+- **Macros:**
+  - `UIInputStateMaxKeys` (32) - Maximum concurrent keys tracked
+  - `UIKeyStatesMaxKeys` - Alias for UIInputStateMaxKeys
 - **Functions:**
-  - `UIInputStateMake()` - Create an input state
-  - `UIInputStateInit()` - Initialize an input state structure
-  - `UIInputStateDone()` - Cleanup (currently no-op)
+  - `UIInputStateMake(locationInWindow, buttonStates, keyModifiers)` - Create an input state
+  - `UIInputStateInit(p, locationInWindow, buttonStates, keyModifiers)` - Initialize (auto-timestamps with mulle_absolutetime_now)
+  - `UIInputStateInitWithTimestamp(p, timestamp, locationInWindow, buttonStates, keyModifiers)` - Initialize with explicit timestamp
+  - `UIInputStateDone(p)` - Cleanup (currently no-op)
+  - `UIInputStateGetKeyStates(state)` - Get pointer to `struct UIKeyStates` within the state
 
 ### 3.2. `UIEdgeInsets.h` - Inset Geometry
 
@@ -102,6 +122,7 @@ Key features include:
 #### `@protocol UIOSGraphicsContext`
 - **Purpose:** Protocol for objects that expose their graphics backend
 - **Property:** `backend` (readonly, UIGraphicsBackend) - The backend in use
+- **Optional Method:** `-backendDevicePointer` - Returns a void pointer to the native device object (e.g., D3D11 device, Vulkan device, etc.)
 
 ### 3.4. `UIGraphicsDrawing.h` - Simple Drawing Protocol
 
@@ -219,9 +240,9 @@ Key features include:
   - `MulleUIResourceStorageKey(name)` - Get pointer to key
   - `MulleUIResourceStorageKeyDeclare(name)` - Declare external key
 
-#### `@protocol MulleUIResourceMap`
-- **Purpose:** Protocol for objects that manage a collection of resources
-- **Required Methods:**
+#### `@protocol MulleUIResourceMap` (declared as `@mixin MulleUIResourceMap < NSObject>`)
+- **Purpose:** Mixin protocol for objects that manage a collection of resources
+- **`@required` Methods:**
   - `-_resourceStorage` - Return pointer to storage struct (threadsafe)
   - `-debuggingFlags` - Return debug flags (threadsafe)
 - **Lifecycle Methods:**
@@ -299,19 +320,31 @@ Key features include:
 
 ### 3.10. `MulleUINamedObject.h` - Named Object Protocol
 
-#### `@protocol MulleUINamedObject`
-- **Purpose:** Protocol for objects that have a UTF-8 string name
+#### `@protocol MulleUINamedObject` (declared as `@mixin MulleUINamedObject < NSObject>`)
+- **Purpose:** Mixin protocol for objects that have a UTF-8 string name
 - **Required Property:**
   - `nameUTF8String` (char*, readonly) - Get object's name (threadsafe)
 - **Optional Methods:**
   - `-UTF8String` - Get string representation
   - `-nonLockingUTF8String` - Get string without locking (threadsafe)
+  - `-colorizerPrefixUTF8String` - Get optional colorizer prefix for logging (threadsafe)
 
 ### 3.11. Utility Functions and Debugging
 
 #### `mulleui-log.h` - Logging Utilities
-- Functions for logging with various verbosity levels
-- Integration with mulle-objc logging system
+- `mulleui_log(char *format, ...)` - Thread-safe logging with printf-style formatting
+- `mulleui_log_function(char *functionname, char *format, ...)` - Log with function name prefix
+- `mulleui_log_object_method(id obj, char *method, char *format, ...)` - Log with object and method prefix (Obj-C only)
+- **Format String Rule:** Do NOT use `%@` in format strings. Use `%-#@` for no-color and `%#@` for color strings, which are thread-safe.
+- **Control Variables:**
+  - `mulleui_log_prefix_bits` (unsigned int, global) - Bitmask controlling which prefixes appear (time, thread, object, function, method)
+  - `mulleui_log_suppressor` (unsigned int, global) - Non-zero value suppresses logging (e.g., during mouse events)
+  - `mulleui_log_fp` (FILE*, global) - Output file pointer (defaults to stderr)
+- **Convenience Macros:**
+  - `MulleUICLog(format, ...)` - C function logging via `mulleui_log_function`
+  - `MulleUICDebugLog(format, ...)` - C debug-only logging (only with DEBUG)
+  - `MulleUILog(format, ...)` - Obj-C logging via `mulleui_log_object_method` with self
+  - `MulleUIDebugLog(format, ...)` - Obj-C debug-only logging (only with DEBUG)
 
 #### `mulleui-debug.h` - Debug Utilities
 - Debug helpers for UI development
