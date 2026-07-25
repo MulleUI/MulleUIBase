@@ -173,6 +173,22 @@ tail -F /tmp/mulleui.log
 - `0x1F` enables time, thread, object, function, and method prefixes (`src/mulleui-log.h`).
 - If the file open fails, the logging code falls back to `stderr` (`src/mulleui-log.m`).
 
+## Initialize demo input state with timestamps
+
+`src/MulleUIBase.h` provides C inline helpers for interactive demo loops:
+
+```objective-c
+struct UIInputState   state;
+
+UIInputStateInit( &state, locationInWindow, buttonStates, keyModifiers);
+// timestamp is auto-filled with mulle_absolutetime_now
+```
+
+- `UIInputStateInitWithTimestamp` is the explicit-timestamp variant.
+- `UIKeyStatesHandleKeyDown` deduplicates by scanning; `UIKeyStatesHandleKeyUp` removes by swap-and-pop.
+- `UIKeyStatesGetPressedKeys` copies the current pressed set into a caller-owned buffer.
+- These are struct helpers, not ObjC objects — no retain/release.
+
 ## Use the logging macros, not ad-hoc printf
 
 ```c

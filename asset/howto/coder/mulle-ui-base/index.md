@@ -25,12 +25,13 @@ mulle-sde code search MulleUILog
 | Caret state, row/column positions, pointer sampling | `MulleCursor`, `MullePointHistory` | Cursor positions use sentinels; point history is tiny and stateful. |
 | Emit local runtime diagnostics | `MulleUILog`, `MulleUICLog`, `mulleui_log_*` globals | Set logging env vars before the process starts, and use `%#@` instead of `%@` for object output. |
 | Human-readable logging of geometry and UI objects | `*+UTF8String`, `MulleUINamedObject` | Treat these as debug-format helpers, not model data. |
+| Demo input state (mouse + keyboard) | `UIInputState`, `UIKeyStates` | These are C inline helpers from `MulleUIBase.h` for interactive demos; call `UIInputStateInit` with timestamp, location, buttons, modifiers; `UIKeyStatesHandleKeyDown` deduplicates automatically. |
 
 ## Local references
 
 - `README.md`
 - `asset/dox/TOC.md`
-- `src/MulleUIBase.h`
+- `src/MulleUIBase.h` — defines `UIInputState`, `UIKeyStates`, `UIGraphicsOptions`, `UIGraphicsCompositionMode`
 - `src/MulleUIResourceMap.h`, `src/MulleUIResourceMap.m`, `test/10-first/noleak.m`, `test/20-resource-map/allocation.m`
 - `src/UILayoutContext.h`, `src/UITextTypes.h`, `src/UIEdgeInsets.h`
 - `src/UIGraphicsBackend.h`, `src/UIGraphicsDrawing.h`

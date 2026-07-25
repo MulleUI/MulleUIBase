@@ -30,6 +30,12 @@
 - `MullePointHistoryAdd` drops samples that arrive within `0.01` seconds of the previous one (`src/MullePointHistory.h`). Fast input streams are intentionally coarsened.
 - `MullePointHistoryGetItemForTimestamp` walks the ring by mutating `p->i`. Treat it as destructive traversal over scratch state, not as a const lookup helper.
 
+## Demo input-state gotchas
+
+- `UIInputStateInit` auto-fills `timestamp` with `mulle_absolutetime_now` (`src/MulleUIBase.h`). If you call it multiple times in the same frame the timestamps will differ.
+- `UIKeyStates` has a hard cap of `UIInputStateMaxKeys` (32). Key-down past that is silently dropped.
+- These are C structs with zero runtime overhead — no ObjC message dispatch, no retain/release. The `UIInputStateDone` cleanup macro is a no-op.
+
 ## Debug string helpers
 
 - `CGPathUTF8String`, geometry `*UTF8String`, and the default `MulleUINamedObject` string builders create formatted debug strings; they are for logging and inspection, not for long-lived ownership-sensitive state.
