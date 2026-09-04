@@ -1,5 +1,5 @@
 //
-//  UILayoutContext.m
+//  UILayoutContext.h
 //  MulleUIBase
 //
 //  Copyright (c) 2023 Nat! - Mulle kybernetiK.

@@ -1,5 +1,5 @@
 //
-//  MulleUIResourceArray.m
+//  MulleUIResourceMap.h
 //  MulleUIBase
 //
 //  Copyright (c) 2023 Nat! - Mulle kybernetiK.

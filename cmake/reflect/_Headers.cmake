@@ -77,5 +77,6 @@ src/mulle-time+UTF8String.h
 src/mulleui-debug.h
 src/mulleui-log.h
 src/reflect/_MulleUIBase-include-public.h
+src/reflect/_MulleUIBase-versioncheck.h
 )
 

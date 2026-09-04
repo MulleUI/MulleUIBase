@@ -1,0 +1,27 @@
+## Usage
+
+The geometry structs from mulle-geometry become printable with the
+`*UTF8String` helpers, which is handy for logging and UI code:
+
+``` objc
+#import <MulleUIBase/MulleUIBase.h>
+
+int  main( void)
+{
+   CGRect     frame;
+   CGPoint    origin;
+   CGSize     size;
+
+   frame  = CGRectMake( 10.0, 20.0, 300.0, 150.0);
+   origin = CGRectGetOrigin( frame);
+   size   = CGRectGetSize( frame);
+
+   printf( "frame  %s\n", CGRectUTF8String( frame));
+   printf( "origin %s\n", CGPointUTF8String( origin));
+   printf( "size   %s\n", CGSizeUTF8String( size));
+   return( 0);
+}
+```
+
+MulleUIBase also provides `UIEdgeInsets`, `CGFrameInfo`, `MullePointHistory`
+and the `MulleUIResourceMap` protocol that the other MulleUI projects build on.

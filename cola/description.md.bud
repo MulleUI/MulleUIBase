@@ -1,8 +1,5 @@
-
-# MulleUIBase
-
-#### 💺 MulleUIBase adds Objective-C to mulle-geometry and friends
-
-It forms the basis for MulleCG, MulleCA, MulleUIApplication.
-
-
+MulleUIBase is the common foundation of MulleUI. It adds Objective-C
+convenience around the base C types of mulle-geometry and friends (like
+`UIEdgeInsets`), plus the input, text, resource-map and logging types that
+MulleCG, MulleCA and MulleUIApplication all share. Its `UIGraphicsDrawing`
+protocol defines the drawing operations that a graphics backend implements.

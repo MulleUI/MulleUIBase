@@ -10,12 +10,14 @@
       repo="MulleUIBase";
       homepage="https://github.com/MulleUI/MulleUIBase";
       license="BSD-3-Clause";
+      version="0.1.0";
    };
    dependencies =
    (
-      {
-         domain="github";
-         name="mulle-gfx";
+       {
+          description="🧰 The amalgamated mulle-gfx libraries";
+          domain="github";
+          name="mulle-gfx";
          repo="mulle-gfx";
          url="https://github.com/mulle-gfx/mulle-gfx";
          user="mulle-gfx";

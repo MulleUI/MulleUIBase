@@ -1,8 +1,8 @@
 //
-//  MulleUINamedObject.m
+//  MulleUINamedObject.h
 //  MulleUIBase
 //
-//  Copyright (c) <|YEAR|> Nat! - Mulle kybernetiK.
+//  Copyright (c) 2025 Nat! - Mulle kybernetiK.
 //  All rights reserved.
 //
 //

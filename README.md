@@ -1,15 +1,14 @@
 # MulleUIBase
 
-#### 💺 MulleUIBase adds Objective-C to mulle-geometry and friends
-
-
-# MulleUIBase
+Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 #### 💺 MulleUIBase adds Objective-C to mulle-geometry and friends
 
-It forms the basis for MulleCG, MulleCA, MulleUIApplication.
-
-
+MulleUIBase is the common foundation of MulleUI. It adds Objective-C
+convenience around the base C types of mulle-geometry and friends (like
+`UIEdgeInsets`), plus the input, text, resource-map and logging types that
+MulleCG, MulleCA and MulleUIApplication all share. Its `UIGraphicsDrawing`
+protocol defines the drawing operations that a graphics backend implements.
 
 
 
@@ -20,6 +19,40 @@ It forms the basis for MulleCG, MulleCA, MulleUIApplication.
 
 
 
+## Documentation & Guides
+
+* [API Summary](asset/dox/api/toc)
+* [Coder Guide](asset/howto/coder/mulle-ui-base)
+* [Debugger Guide](asset/howto/debugger/mulle-ui-base)
+* [Verifier Guide](asset/howto/verifier/mulle-ui-base)
+
+## Usage
+
+The geometry structs from mulle-geometry become printable with the
+`*UTF8String` helpers, which is handy for logging and UI code:
+
+``` objc
+#import <MulleUIBase/MulleUIBase.h>
+
+int  main( void)
+{
+   CGRect     frame;
+   CGPoint    origin;
+   CGSize     size;
+
+   frame  = CGRectMake( 10.0, 20.0, 300.0, 150.0);
+   origin = CGRectGetOrigin( frame);
+   size   = CGRectGetSize( frame);
+
+   printf( "frame  %s\n", CGRectUTF8String( frame));
+   printf( "origin %s\n", CGPointUTF8String( origin));
+   printf( "size   %s\n", CGSizeUTF8String( size));
+   return( 0);
+}
+```
+
+MulleUIBase also provides `UIEdgeInsets`, `CGFrameInfo`, `MullePointHistory`
+and the `MulleUIResourceMap` protocol that the other MulleUI projects build on.
 
 
 ### You are here
@@ -64,7 +97,7 @@ Install the requirements:
 
 | Requirements                                 | Description
 |----------------------------------------------|-----------------------
-| [mulle-gfx](https://github.com/mulle-gfx/mulle-gfx)             | 
+| [mulle-gfx](https://github.com/mulle-gfx/mulle-gfx)             | 🧰 The amalgamated mulle-gfx libraries
 | [MulleObjC](https://github.com/mulle-objc/MulleObjC)             | 💎 A collection of Objective-C root classes for mulle-objc
 | [mulle-objc-list](https://github.com/mulle-objc/mulle-objc-list)             | 📒 Lists mulle-objc runtime information contained in executables.
 
