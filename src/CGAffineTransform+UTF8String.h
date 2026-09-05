@@ -38,6 +38,7 @@
 #include "include.h"
 
 
+MULLE_UI_BASE_GLOBAL
 char   *CGAffineTransformUTF8String( CGAffineTransform *xform);
 
 

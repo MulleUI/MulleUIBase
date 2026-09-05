@@ -36,4 +36,5 @@
 
 
 // same as MulleEdgeInsetsUTF8String, but we don't have MulleGraphics here
+MULLE_UI_BASE_GLOBAL
 char   *UIEdgeInsetsUTF8String( UIEdgeInsets insets);

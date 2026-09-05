@@ -36,4 +36,5 @@
 #include "include.h"
 
 
+MULLE_UI_BASE_GLOBAL
 char   *CGContentModeUTF8String( CGContentMode);

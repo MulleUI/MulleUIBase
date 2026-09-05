@@ -38,8 +38,10 @@
 #include "include.h"
 
 
+MULLE_UI_BASE_GLOBAL
 char   *CGPathUTF8String( CGPath *p);
 
+MULLE_UI_BASE_GLOBAL
 void   mulle_buffer_add_cgpath_utf8string( struct mulle_buffer *buffer, CGPath *path);
 
 #endif
