@@ -355,17 +355,47 @@ Key features include:
 
 ### 3.12. UTF8String Extensions
 
-Multiple headers provide `-UTF8String` or `-*UTF8String` methods/functions for debugging:
-- `CGAffineTransform+UTF8String.h`
-- `CGBitmap+UTF8String.h`
-- `CGContentMode+UTF8String.h`
-- `CGFrameInfo+UTF8String.h`
-- `CGGeometry+UTF8String.h`
-- `CGPath+UTF8String.h`
-- `UIEdgeInsets+UTF8String.h`
-- `mulle-time+UTF8String.h`
+These headers provide human-readable string representations of geometry and time
+types for debugging and logging. All functions return a `char *` string. The
+public functions are declared with the `MULLE_UI_BASE_GLOBAL` export attribute
+(resolves to `MULLE_C_GLOBAL` when building the library, `extern` when the
+library is linked dynamically), so they are callable from other libraries and
+binaries.
 
-These provide human-readable string representations of various types for debugging and logging.
+#### `CGGeometry+UTF8String.h`
+- `MULLE_UI_BASE_GLOBAL char * CGFloat2UTF8String( CGFloat2 value);`
+- `MULLE_UI_BASE_GLOBAL char * CGFloat3UTF8String( CGFloat3 value);`
+- `MULLE_UI_BASE_GLOBAL char * CGFloat4UTF8String( CGFloat4 value);`
+- Inline wrappers over the above: `CGPointUTF8String( CGPoint value)`, `CGSizeUTF8String( CGSize value)`, `CGVectorUTF8String( CGVector value)`, `CGRectUTF8String( CGRect value)`, `CAPolarPointUTF8String( CAPolarPoint value)`, `CACircleUTF8String( CACircle value)`.
+
+#### `CGAffineTransform+UTF8String.h`
+- `MULLE_UI_BASE_GLOBAL char * CGAffineTransformUTF8String( CGAffineTransform *xform);`
+- Inline wrapper: `CGAffineTransformRefUTF8String( CGAffineTransform xform)` (passes `&xform`).
+
+#### `CGBitmap+UTF8String.h`
+- `MULLE_UI_BASE_GLOBAL char * CGPixelPointUTF8String(CGPixelPoint point);`
+- `MULLE_UI_BASE_GLOBAL char * CGPixelRectUTF8String( CGPixelRect rect);`
+- Inline wrapper: `CGPixelSizeUTF8String( CGPixelSize size)`.
+
+#### `CGContentMode+UTF8String.h`
+- `MULLE_UI_BASE_GLOBAL char * CGContentModeUTF8String( CGContentMode);`
+
+#### `CGFrameInfo+UTF8String.h`
+- `MULLE_UI_BASE_GLOBAL char * CGWindowInfoUTF8String( struct CGWindowInfo *info);`
+- `MULLE_UI_BASE_GLOBAL char * CGFrameInfoUTF8String( struct CGFrameInfo *info);`
+
+#### `CGPath+UTF8String.h`
+- `MULLE_UI_BASE_GLOBAL char * CGPathUTF8String( CGPath *p);`
+- `MULLE_UI_BASE_GLOBAL void mulle_buffer_add_cgpath_utf8string( struct mulle_buffer *buffer, CGPath *path);` (appends the path string to a `mulle_buffer`).
+
+#### `UIEdgeInsets+UTF8String.h`
+- `MULLE_UI_BASE_GLOBAL char * UIEdgeInsetsUTF8String( UIEdgeInsets insets);` (same semantics as `MulleEdgeInsetsUTF8String`, but does not require the full MulleGraphics dependency).
+
+#### `mulle-time+UTF8String.h`
+- `MULLE_UI_BASE_GLOBAL char * mulle_timeintervalrange_utf8string( struct mulle_timeintervalrange range);`
+- `MULLE_UI_BASE_GLOBAL char * mulle_absolutetimerange_utf8string( struct mulle_absolutetimerange range);`
+- `MULLE_UI_BASE_GLOBAL char * mulle_relativetimerange_utf8string( struct mulle_relativetimerange range);`
+- `MULLE_UI_BASE_GLOBAL char * mulle_calendartimerange_utf8string( struct mulle_calendartimerange range);`
 
 ## 4. Performance Characteristics
 
