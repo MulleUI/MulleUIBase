@@ -3,11 +3,11 @@
  *   `mulle-sde reflect` and any edits will be lost.
  *   Suppress generation of this file with:
  *
- *      mulle-sde environment set MULLE_MATCH_TO_C_OBJC_HEADERS_FILE DISABLE
+ *      mulle-sde environment --global set MULLE_MATCH_TO_C_OBJC_HEADERS_FILE DISABLE
  *
  *   To not let mulle-match-to-c generate any header files:
  *
- *      mulle-sde environment set MULLE_MATCH_TO_C_RUN DISABLE
+ *      mulle-sde environment --global set MULLE_MATCH_TO_C_RUN DISABLE
  */
 #ifndef _mulle_ui_base__export_h__
 #define _mulle_ui_base__export_h__
@@ -21,8 +21,8 @@
 #import "MullePointHistory.h"
 #import "MulleUINamedObject.h"
 #import "MulleUIResourceMap.h"
-#import "UIEdgeInsets+UTF8String.h"
 #import "UIEdgeInsets.h"
+#import "UIEdgeInsets+UTF8String.h"
 #import "UIGraphicsBackend.h"
 #import "UIGraphicsDrawing.h"
 #import "UILayoutContext.h"

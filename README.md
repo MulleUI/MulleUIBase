@@ -2,7 +2,7 @@
 
 Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
-#### 💺 MulleUIBase adds Objective-C to mulle-geometry and friends
+#### Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 MulleUIBase is the common foundation of MulleUI. It adds Objective-C
 convenience around the base C types of mulle-geometry and friends (like
@@ -99,7 +99,7 @@ Install the requirements:
 |----------------------------------------------|-----------------------
 | [mulle-gfx](https://github.com/mulle-gfx/mulle-gfx)             | 🧰 The amalgamated mulle-gfx libraries
 | [MulleObjC](https://github.com/mulle-objc/MulleObjC)             | 💎 A collection of Objective-C root classes for mulle-objc
-| [mulle-objc-list](https://github.com/mulle-objc/mulle-objc-list)             | 📒 Lists mulle-objc runtime information contained in executables.
+| [mulle-objc-tools](https://github.com/mulle-objc/mulle-objc-tools)             | 📒 Lists mulle-objc runtime information contained in executables.
 
 Download the latest [tar](https://github.com/MulleUI/MulleUIBase/archive/refs/tags/latest.tar.gz) or [zip](https://github.com/MulleUI/MulleUIBase/archive/refs/tags/latest.zip) archive and unpack it.
 

@@ -153,10 +153,10 @@ Key features include:
 #### `UITextVerticalAlignment` (enum)
 - **Purpose:** Vertical text alignment
 - **Values:**
-  - UITextAlignmentBaseline (0) - Align on baseline (default)
-  - UITextAlignmentTop (1) - Align to top
-  - UITextAlignmentBottom (2) - Align to bottom
-  - UITextAlignmentMiddle (3) - Center vertically
+  - UITextAlignmentBaseline (0) - Vertically center the row block (default; equals Top for a single row)
+  - UITextAlignmentTop (1) - First row baseline one ascender below the top
+  - UITextAlignmentBottom (2) - Last row sits on the bottom edge
+  - UITextAlignmentMiddle (3) - Single-row baseline on the vertical center line
   - UITextAlignmentFill (4) - Scale font to fill height
 - **Function:** `UITextVerticalAlignmentUTF8String(mode)` - Get string name
 

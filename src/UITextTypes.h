@@ -57,13 +57,42 @@ NS_ENUM_TABLE( UITextAlignment, 3);
 static inline char   *UITextAlignmentUTF8String( UITextAlignment mode)
 {
    return( NS_ENUM_PRINT( UITextAlignment, mode));
-}
-
-// so these bits could be merged with above if so desired,
+}// so these bits could be merged with above if so desired,
+//
+// UITextVerticalAlignment places the text block inside the layer's (inset)
+// canvas. The value selects the y coordinate of the baseline of the first
+// text row; the rect origin is added on top of that by the caller.
+//
+// Let height be the canvas height, rowsHeight = textLineHeight * nRows,
+// ascender the font ascender and descender the (positive) font descender.
+//
+// single row (nRows == 1):
+//   Top      -> ascender              (text sits at the very top)
+//   Bottom   -> height - descender
+//   Middle   -> height / 2           (baseline on the canvas center line)
+//   Baseline -> ascender             (same as Top, see below)
+//
+// multiple rows:
+//   Top      -> ascender
+//   Bottom   -> height - rowsHeight + ascender
+//   Middle   -> (height - rowsHeight) / 2 + ascender
+//   Baseline -> the block is vertically centered:
+//                 odd  nRows -> (height - rowsHeight + textLineHeight) / 2
+//                 even nRows -> (height - rowsHeight) / 2 + ascender
+//
+// Note that for a single row, Baseline and Top yield the same position. The
+// "centered block" behavior of Baseline only differs from Top once there is
+// more than one row.
+//
+// Fill is special: it grows the font size so the text fills the canvas.
+//
+// The ascender/descender used are the font metrics, unless the text layer
+// enables "useVisualBounds", in which case the actual rendered pixel bounds
+// are used instead.
 //
 typedef NS_ENUM( NSUInteger, UITextVerticalAlignment)
 {
-   UITextAlignmentBaseline     = 0,  // baseline centered (default)
+   UITextAlignmentBaseline     = 0,  // block centered on the canvas (default)
    UITextAlignmentTop          = 1,
    UITextAlignmentBottom       = 2,
    UITextAlignmentMiddle       = 3,
