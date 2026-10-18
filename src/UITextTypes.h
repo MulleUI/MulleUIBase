@@ -69,7 +69,7 @@ static inline char   *UITextAlignmentUTF8String( UITextAlignment mode)
 // single row (nRows == 1):
 //   Top      -> ascender              (text sits at the very top)
 //   Bottom   -> height - descender
-//   Middle   -> height / 2           (baseline on the canvas center line)
+//   Middle   -> (height - lineHeight) / 2 + ascender
 //   Baseline -> ascender             (same as Top, see below)
 //
 // multiple rows:
@@ -79,6 +79,11 @@ static inline char   *UITextAlignmentUTF8String( UITextAlignment mode)
 //   Baseline -> the block is vertically centered:
 //                 odd  nRows -> (height - rowsHeight + textLineHeight) / 2
 //                 even nRows -> (height - rowsHeight) / 2 + ascender
+//
+// Middle puts the row block in the middle of the canvas, which for a single
+// row is the same formula as for many rows (rowsHeight is then just that one
+// line). Note that the baseline is therefore *not* on the center line: of the
+// canvas the baseline sits a bit below it, unless ascender == descender.
 //
 // Note that for a single row, Baseline and Top yield the same position. The
 // "centered block" behavior of Baseline only differs from Top once there is
