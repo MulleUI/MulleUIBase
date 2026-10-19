@@ -156,7 +156,7 @@ Key features include:
   - UITextAlignmentBaseline (0) - Vertically center the row block (default; equals Top for a single row)
   - UITextAlignmentTop (1) - First row baseline one ascender below the top
   - UITextAlignmentBottom (2) - Last row sits on the bottom edge
-  - UITextAlignmentMiddle (3) - Single-row baseline on the vertical center line
+  - UITextAlignmentMiddle (3) - Vertically center the row block; single-row baseline is at (height - lineHeight) / 2 + ascender, so the baseline sits slightly below the canvas center line unless ascender == descender
   - UITextAlignmentFill (4) - Scale font to fill height
 - **Function:** `UITextVerticalAlignmentUTF8String(mode)` - Get string name
 
