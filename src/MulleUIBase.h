@@ -64,11 +64,12 @@ typedef NS_OPTIONS( NSUInteger, UIGraphicsOptions)
    UIGraphicsUseMSAA           = 0x8,
    UIGraphicsTraceDrawCalls    = 0x10,
    UIGraphicsNoDrawing         = 0x20,
-   UIGraphicsPathOnly          = 0x40
+   UIGraphicsPathOnly          = 0x40,
+   UIGraphicsUseColorEmoji     = 0x80
 };
 
 #define UIGraphicsDefaultOptions   \
-   (UIGraphicsEdgeAntiAliasing|UIGraphicsUseStencilStrokes|UIGraphicsUseClearType)
+   (UIGraphicsEdgeAntiAliasing|UIGraphicsUseStencilStrokes|UIGraphicsUseClearType|UIGraphicsUseColorEmoji)
 
 
 // an ugly positioned here. Thats a debugging flag not a graphics option

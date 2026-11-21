@@ -1,6 +1,8 @@
 <!-- Keywords: mulle-ui-base, resource-map, layout, text, graphics, cursor, geometry, logging -->
 # mulle-ui-base
 
+Exported ObjC over mulle-gfx: resources, layout, drawing, cursors, logs.
+
 Use this bundle when changing the exported Objective-C layer that sits on top of `mulle-gfx`: resource ownership, text measurement/layout, simple drawing/backend checks, cursor or pointer-history helpers, and the local logging helpers.
 
 ## Understand first
@@ -30,7 +32,7 @@ mulle-sde code search MulleUILog
 ## Local references
 
 - `README.md`
-- `asset/dox/TOC.md`
+- `asset/dox/api/toc/index.md`
 - `src/MulleUIBase.h` — defines `UIInputState`, `UIKeyStates`, `UIGraphicsOptions`, `UIGraphicsCompositionMode`
 - `src/MulleUIResourceMap.h`, `src/MulleUIResourceMap.m`, `test/10-first/noleak.m`, `test/20-resource-map/allocation.m`
 - `src/UILayoutContext.h`, `src/UITextTypes.h`, `src/UIEdgeInsets.h`

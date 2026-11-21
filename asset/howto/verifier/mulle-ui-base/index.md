@@ -1,6 +1,8 @@
 <!-- Keywords: resource-map, layout, drawing, logging, backend, utf8string, cursor, png -->
 # mulle-ui-base
 
+Verify resources, layout, cursors, graphics, and PNG sequence helpers.
+
 Use this bundle when verifying leaks/finalization, text measurement or caret math, backend-specific drawing, unreadable geometry logs, or image/frame dumps in code that uses MulleUIBase. There are no demos here; the tight local reproducers are under `test/`.
 
 ## Understand first
@@ -27,7 +29,7 @@ mulle-sde code search MulleUIWriteImageToPNGFileSequence
 ## Local references
 
 - `README.md`
-- `asset/dox/TOC.md`
+- `asset/dox/api/toc/index.md`
 - `src/MulleUIBase.h`, `src/UIGraphicsBackend.h`, `src/UIGraphicsDrawing.h`
 - `src/MulleUIResourceMap.h`, `src/MulleUIResourceMap.m`, `test/10-first/noleak.m`, `test/10-first/noleak.stdout`, `test/20-resource-map/allocation.m`, `test/20-resource-map/assign.m`, `test/20-resource-map/leak.m`
 - `src/UILayoutContext.h`, `src/UITextTypes.h`, `src/MulleCursorProtocol.h`, `src/MullePointHistory.h`

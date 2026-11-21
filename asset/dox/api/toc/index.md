@@ -48,6 +48,7 @@ Key features include:
   - `UIGraphicsTraceDrawCalls` - Debug flag to trace draw operations
   - `UIGraphicsNoDrawing` - Disable actual drawing (for measurement only)
   - `UIGraphicsPathOnly` - Only generate/update path data, skip filling/stroking
+  - `UIGraphicsUseColorEmoji` - Enable a color emoji atlas (an emoji font must be supplied by the application)
 - **Constant:** `UIGraphicsDefaultOptions` - Recommended default flags
 
 #### `struct UIKeyStates`

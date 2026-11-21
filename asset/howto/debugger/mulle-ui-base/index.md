@@ -1,6 +1,8 @@
 <!-- Keywords: debugger, mulle-ui-base, resource-map, layout, drawing, cursor, utf8string -->
 # mulle-ui-base
 
+Leaks, caret math, backend drawing, or noisy logs? Use test/ repros.
+
 Use this bundle when debugging leaks/finalization, text measurement or caret math, backend-specific drawing, or unreadable geometry logs in MulleUIBase. There are no demo apps here; the tight reproducers live under `test/`.
 
 ## Understand first
@@ -27,7 +29,7 @@ mulle-sde code search debuggingFlags
 ## Local references
 
 - `README.md`
-- `asset/dox/TOC.md`
+- `asset/dox/api/toc/index.md`
 - `src/reflect/_MulleUIBase-export.h`, `src/MulleUIBase.h`
 - `src/MulleUIResourceMap.h`, `src/MulleUIResourceMap.m`, `test/10-first/noleak.m`, `test/10-first/noleak.stdout`, `test/20-resource-map/allocation.m`, `test/20-resource-map/assign.m`, `test/20-resource-map/leak.m`
 - `src/UILayoutContext.h`, `src/UITextTypes.h`, `src/UIEdgeInsets.h`, `src/UIEdgeInsets+UTF8String.h`, `src/MulleCursorProtocol.h`, `src/MullePointHistory.h`
