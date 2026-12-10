@@ -1,3 +1,21 @@
+## 0.2.0
+
+
+* README now shows how to pull in MulleUIBase and its dependencies via CMake FetchContent and link against the MulleUIBase target
+* the `#include `<MulleUIBase/MulleUIBase.h>`` include path and mulle-sde add workflow are still covered
+
+
+
+* Replace the CMake FetchContent subproject instructions with `mulle-sde add github:MulleUI/MulleUIBase`
+* Document adding sources via `clib install` and compiling with `-isystem src/MulleUI`
+* Point the install and add sections at the mulle-sde documentation site
+
+feature: add UIGraphicsUseColorEmoji graphics option
+
+* new `UIGraphicsUseColorEmoji` flag enables a color emoji atlas (the application must supply an emoji font)
+* `UIGraphicsDefaultOptions` now includes `UIGraphicsUseColorEmoji` by default
+
+
 ### 0.1.1
 
 
